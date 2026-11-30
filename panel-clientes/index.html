@@ -264,6 +264,13 @@
   .fd-edit:hover{border-color:var(--blue);}
   .fd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px 22px;}
   .fd-b{min-width:0;}
+  .fe-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;}
+  .fe-b{display:flex;flex-direction:column;min-width:0;}
+  .fe-b input,.fe-b textarea{font:inherit;font-size:13px;border:1px solid var(--border);border-radius:9px;padding:8px 10px;background:#fff;color:inherit;resize:vertical;}
+  .fe-b input:focus,.fe-b textarea:focus{outline:none;border-color:var(--blue);}
+  .fe-estado{margin-left:auto;font-size:11.5px;color:var(--muted);}
+  .fe-estado.ok{color:var(--greentx);} .fe-estado.err{color:#b91c1c;}
+  @media (max-width:640px){ .fe-grid{grid-template-columns:1fr;} }
   .fd-l{font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px;}
   .fd-chips{display:flex;flex-wrap:wrap;gap:5px;}
   .fd-c{border-radius:20px;padding:3px 10px;font-size:11.5px;font-weight:700;background:#eef3f7;color:var(--muted);white-space:nowrap;}
@@ -923,7 +930,7 @@ async function renderDetail(programaId){
       <div><small>Temas cubiertos</small><strong>${temasMarcados} / ${totalTemas}</strong><small>${totalTemas ? Math.round(temasMarcados / totalTemas * 100) : 0}% del temario</small></div>
       <div><small>Próxima sesión</small><strong>${proxSes ? fechaCorta(fechas[proxSes].fecha_hora).split(' · ')[0] : 'Por definir'}</strong><small>${proxSes ? 'Sesión ' + proxSes + (fechaCorta(fechas[proxSes].fecha_hora).includes(' · ') ? ' · ' + fechaCorta(fechas[proxSes].fecha_hora).split(' · ')[1] : '') : 'Anota la fecha en la sesión'}</small></div>
     </div>
-    ${programa.tipo === 'mentoria_1a1' ? fichaDashHtml(programaId, ficha) : ''}
+    ${programa.tipo === 'mentoria_1a1' ? fichaDashHtml(programaId, ficha) : fichaEquipoHtml(programaId, ficha)}
     <div class="sectionhead">
       <div><div class="eyebrow">Ruta de aprendizaje</div><h2>Sesiones del programa</h2></div>
       <span class="hint">Marca temas para registrar el avance</span>
@@ -996,6 +1003,54 @@ function fichaDashHtml(programaId, ficha){
       ${bloque('Dolores', (txt['t-dolor'] || '').trim() ? `<div class="fd-txt">${esc(txt['t-dolor'])}</div>` : '')}
     </div>
   </div>`;
+}
+
+/* ---- Ficha del equipo (programas de empresa) ----
+   Cuadro introductorio con lo que se levanta al conocer al equipo: área,
+   cuántos son, con qué trabajan, sus dolores y lo que quieren lograr.
+   Vive en ficha_mentoria.datos.equipo (una fila por programa), así no hace
+   falta otra tabla. Se guarda solo al salir de cada campo. */
+const FE_CAMPOS = [
+  { k: 'area',         l: 'Área',                          ph: 'Ej: Asuntos Públicos' },
+  { k: 'integrantes',  l: 'Cantidad de integrantes',       ph: 'Ej: 12' },
+  { k: 'herramientas', l: 'Herramientas / forma que ocupan', ph: 'Ej: Copilot corporativo, ChatGPT personal…', area: true },
+  { k: 'dolores',      l: 'Principales dolores',           ph: '¿Qué les quita tiempo o les frustra hoy?', area: true },
+  { k: 'deseos',       l: 'Lo que quieren lograr',         ph: '¿Qué les gustaría poder hacer con IA?', area: true },
+  { k: 'notas',        l: 'Notas',                         ph: 'Cualquier otra cosa que valga la pena recordar', area: true }
+];
+let fichaEquipoDatos = {};
+
+function fichaEquipoHtml(programaId, ficha){
+  fichaEquipoDatos = (ficha && ficha.datos) || {};
+  const E = fichaEquipoDatos.equipo || {};
+  const campo = c => `<label class="fe-b${c.area ? ' fe-ancho' : ''}">
+      <span class="fd-l">${c.l}</span>
+      ${c.area
+        ? `<textarea rows="3" placeholder="${esc(c.ph)}" onblur="guardarFichaEquipo('${programaId}', '${c.k}', this)">${esc(E[c.k] || '')}</textarea>`
+        : `<input type="text" placeholder="${esc(c.ph)}" value="${esc(E[c.k] || '')}" onblur="guardarFichaEquipo('${programaId}', '${c.k}', this)">`}
+    </label>`;
+  return `<div class="ficha-dash ficha-equipo">
+    <div class="fd-head">
+      <div class="fd-t">🧭 Ficha del equipo</div>
+      <span class="fe-estado" id="feEstado">Se guarda solo al salir de cada campo</span>
+    </div>
+    <div class="fe-grid">${FE_CAMPOS.map(campo).join('')}</div>
+  </div>`;
+}
+
+async function guardarFichaEquipo(programaId, k, el){
+  const val = el.value.trim();
+  const E = fichaEquipoDatos.equipo || {};
+  if ((E[k] || '') === val) return;
+  fichaEquipoDatos = { ...fichaEquipoDatos, equipo: { ...E, [k]: val } };
+  const st = document.getElementById('feEstado');
+  if (st){ st.textContent = 'Guardando…'; st.className = 'fe-estado'; }
+  const { error } = await sb.from('ficha_mentoria')
+    .upsert({ programa_id: programaId, datos: fichaEquipoDatos, updated_at: new Date().toISOString() }, { onConflict: 'programa_id' });
+  if (st){
+    st.textContent = error ? '⚠ No se pudo guardar' : '✓ Guardado';
+    st.className = 'fe-estado ' + (error ? 'err' : 'ok');
+  }
 }
 
 // ---------- ACTIONS ----------
