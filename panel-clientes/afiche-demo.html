@@ -310,9 +310,22 @@ function fechaLarga(iso){
   corta = corta.charAt(0).toUpperCase()+corta.slice(1);
   return { txt, hora, dia, mes, corta };
 }
+// Estado de una sesión, según la FECHA (igual que el panel interno):
+//  · ya terminó (pasaron DURACION_H desde que empezó)  → 'done'
+//  · está ocurriendo ahora mismo                        → 'curso' (en vivo)
+//  · todavía no llega                                   → 'prox'
+// Los ✓ de cada tema se siguen mostrando tal como Felipe los marca.
+// Si una sesión no tiene fecha, se usa lo marcado: todo marcado = hecha.
+const DURACION_H = 3;
 function estadoSesion(s){
   const v = s.temas.filter(t=>t[1]).length, t = s.temas.length;
-  if(t && v===t) return 'done'; // hecha solo cuando todos sus temas están marcados
+  if (s.fecha && !s.ejemplo){
+    const ini = new Date(s.fecha).getTime(), ahora = Date.now();
+    if (ahora >= ini + DURACION_H*3600e3) return 'done';
+    if (ahora >= ini) return 'curso';
+    return 'prox';
+  }
+  if(t && v===t) return 'done';
   if(v>0) return 'curso';
   return 'prox';
 }
@@ -329,7 +342,7 @@ function pintarFechas(){
     const when = f ? `<b>${f.corta}</b> · ${f.hora} hrs` : 'Por agendar';
     return `
       <div class="fecha ${esNext?'next':''}">
-        ${esNext?'<span class="f-prox">Próximo</span>':''}
+        ${esNext?`<span class="f-prox">${estadoSesion(s)==='curso'?'En vivo':'Próximo'}</span>`:''}
         ${cal}
         <div class="f-body">
           <div class="f-tag">${U.Sing} ${s.n}</div>
@@ -369,7 +382,7 @@ function pintarSesiones(){
     const v = s.temas.filter(t=>t[1]).length, t = s.temas.length;
     const f = fechaLarga(s.fecha);
     const badge = est==='done' ? `<span class="badge done">${U.doneLbl}</span>`
-                : est==='curso' ? '<span class="badge curso">En curso</span>'
+                : est==='curso' ? `<span class="badge curso">${s.fecha?'En vivo':'En curso'}</span>`
                 : `<span class="badge prox">${U.proxLbl}</span>`;
     const fechaTxt = f ? (f.txt + ' · ' + f.hora + ' hrs' + (s.ejemplo?' (por agendar)':'')) : 'Por agendar';
     const abierta = (i === iProx); // la sesión que viene arranca abierta
