@@ -42,8 +42,10 @@ module.exports = async (req, res) => {
 <meta property="og:title" content="${esc(titulo)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${esc(url)}">
-<meta property="og:image" content="${origin}/icon-felipe.png">
-<meta name="twitter:card" content="summary">`;
+<meta property="og:image" content="${origin}/panel-clientes/og-programa.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">`;
 
     html = html.replace(/<title>[\s\S]*?<\/title>/, meta);
 
