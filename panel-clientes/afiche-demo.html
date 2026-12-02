@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Programa de IA con Claude · Lucas Maq</title>
+<title>Programa de IA · Reyes IA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -187,22 +187,22 @@
       <div class="brand-left">
         <img class="brand-logo" src="/logo%20reyes%20IA%20horizontal%20blanco.png" alt="Reyes IA">
         <div class="brand-sep"></div>
-        <span class="brand-claude"><img src="/talleres/icon-claude.png" alt="Claude">Pack de 3 Talleres</span>
+        <span class="brand-claude"><img src="/talleres/icon-claude.png" alt="Claude"><span id="brand-pack">Pack de 3 Talleres</span></span>
       </div>
     </div>
 
     <div class="hero-top">
       <div class="hero-intro">
         <span class="eyebrow">✦ Comunicación interna · <span id="eb-cliente">Lucas Maq</span></span>
-        <h1>Los <span>3 Talleres</span><br>de Claude</h1>
-        <p class="poster-sub">Tres talleres en vivo con Felipe Reyes para que el equipo aprenda a trabajar con Claude — de los fundamentos a los agentes.</p>
+        <h1 id="h1-titulo">Los <span>3 Talleres</span><br>de Claude</h1>
+        <p class="poster-sub" id="poster-sub">Tres talleres en vivo con Felipe Reyes para que el equipo aprenda a trabajar con Claude — de los fundamentos a los agentes.</p>
         <div class="client-row" id="client-row"></div>
         <div class="lugar" id="lugar"></div>
       </div>
       <aside class="presenter">
         <img class="brand-icon" src="/icon-felipe.png" alt="Felipe Reyes">
         <div class="p-name">Felipe Reyes · Reyes IA 👑</div>
-        <div class="p-role">Referente en IA aplicada · Consultor en IA · Profesor universitario de IA · Cofundador de Reyes IA / LAP / Vekka</div>
+        <div class="p-role">Referente en IA aplicada · Consultor en IA · Profesor universitario de IA · Cofundador de Reyes IA / Rovle / LAP</div>
         <div class="p-stats">
           <span class="p-stat"><b>+3.000</b> personas capacitadas</span>
           <span class="p-stat"><b>+160</b> empresas asesoradas</span>
@@ -210,7 +210,7 @@
       </aside>
     </div>
 
-    <div class="fechas-label">Las 3 fechas</div>
+    <div class="fechas-label" id="fechas-label">Las 3 fechas</div>
     <div class="fechas" id="fechas"></div>
   </div>
 </div>
@@ -248,7 +248,7 @@
 
   <footer>
     <div class="foot-brand"><img src="/icon-felipe.png" alt="Felipe Reyes">Reyes IA · Felipe Reyes</div>
-    <div class="foot-sub">reyesia.com · Pack de 3 Talleres de Claude</div>
+    <div class="foot-sub" id="foot-sub">reyesia.com · Pack de 3 Talleres de Claude</div>
   </footer>
 </div>
 
@@ -286,8 +286,8 @@ const BAKED = {
 let DATA = null, U = null;
 function unidadDe(u){
   return (u === 'taller')
-    ? { sing:'taller', Sing:'Taller', plural:'talleres', prox:'Próximo taller', doneLbl:'Completo', proxLbl:'Próximo', complAdj:'completos' }
-    : { sing:'sesión', Sing:'Sesión', plural:'sesiones', prox:'Próxima sesión', doneLbl:'Completa', proxLbl:'Próxima', complAdj:'completas' };
+    ? { sing:'taller', Sing:'Taller', plural:'talleres', Plural:'Talleres', art:'Los', prox:'Próximo taller', doneLbl:'Completo', proxLbl:'Próximo', complAdj:'completos' }
+    : { sing:'sesión', Sing:'Sesión', plural:'sesiones', Plural:'Sesiones', art:'Las', prox:'Próxima sesión', doneLbl:'Completa', proxLbl:'Próxima', complAdj:'completas' };
 }
 const sesNombre = s => s.nombre || (U.Sing + ' ' + s.n);
 const esc = str => String(str == null ? '' : str)
@@ -424,8 +424,20 @@ function pintarCliente(){
 function arranca(data, live){
   DATA = data;
   U = unidadDe(DATA.unidad);
-  document.title = `${DATA.cliente} · Los 3 Talleres de Claude`;
+  // Textos según la cantidad real de sesiones del programa (no fijos en "3 talleres")
+  const N = DATA.sesiones.length;
+  const NUM = ['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez'];
+  const nPal = NUM[N] ? NUM[N].charAt(0).toUpperCase()+NUM[N].slice(1) : String(N);
+  document.title = `Programa de IA · ${DATA.cliente}`;
   document.getElementById('eb-cliente').textContent = DATA.cliente;
+  document.getElementById('brand-pack').textContent =
+    U.sing === 'taller' ? `Pack de ${N} ${U.Plural}` : `Programa de ${N} ${U.Plural}`;
+  document.getElementById('h1-titulo').innerHTML =
+    `${U.art} <span>${N} ${U.Plural}</span><br>de IA`;
+  document.getElementById('poster-sub').textContent =
+    `${nPal} ${U.plural} en vivo con Felipe Reyes para que el equipo aprenda a trabajar con IA — de los fundamentos a la práctica diaria.`;
+  document.getElementById('fechas-label').textContent = `${U.art} ${N} fechas`;
+  document.getElementById('foot-sub').textContent = `reyesia.com · ${U.art} ${N} ${U.plural} de IA`;
 
   const lugEl = document.getElementById('lugar');
   if (DATA.lugar){

@@ -179,7 +179,7 @@
     },
     {
       "source": "/taller/:token",
-      "destination": "/panel-clientes/afiche-demo.html?c=:token"
+      "destination": "/api/taller?c=:token"
     },
     {
       "source": "/admin",
