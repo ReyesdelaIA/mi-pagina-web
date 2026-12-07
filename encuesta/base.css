@@ -1,0 +1,7 @@
+@font-face{font-family:Bungee;src:url(/encuesta/fonts/Bungee-Regular.ttf);font-display:swap}
+@font-face{font-family:Questrial;src:url(/encuesta/fonts/Questrial-Regular.ttf);font-display:swap}
+:root{--p:#7843E6;--n:#010C33;--o:#FF9900;--r:#FF0000;--y:#FFE600;--bg:#F4F0FE}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Questrial,system-ui,sans-serif;color:var(--n);background:var(--bg)}
+h1,h2,.b{font-family:Bungee,Impact,sans-serif;font-weight:400;text-transform:uppercase}

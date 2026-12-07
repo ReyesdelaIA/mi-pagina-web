@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Encuesta en vivo · Reyes IA</title>
+<link rel="stylesheet" href="/encuesta/base.css">
+<style>
+body{min-height:100%;padding:18px 16px 40px}
+main{max-width:520px;margin:0 auto}
+header{background:var(--p);color:#fff;border-radius:20px;padding:18px 20px;box-shadow:6px 6px 0 var(--n);margin-bottom:22px}
+header h1{font-size:25px;line-height:1.1}
+header p{font-size:17px;margin-top:6px;opacity:.95}
+.q{background:#fff;border:3px solid var(--n);border-radius:20px;padding:18px 16px 20px;margin-bottom:18px;box-shadow:6px 6px 0 var(--p)}
+.q h2{font-size:19px;line-height:1.2;margin-bottom:14px;display:flex;gap:10px}
+.q h2 span{color:var(--p)}
+.ops{display:grid;gap:10px}
+.ops.n{grid-template-columns:repeat(5,1fr);gap:8px}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.op{border:3px solid var(--n);background:var(--bg);border-radius:14px;padding:16px 10px;font-size:20px;min-height:58px}
+.ops.n .op{padding:0;font-family:Bungee,sans-serif;font-size:21px}
+.op[aria-pressed=true]{background:var(--p);color:#fff;border-color:var(--p);box-shadow:0 0 0 3px var(--y)}
+.ops.dos{grid-template-columns:1fr 1fr}.ops.dos .op{font-size:17px;padding:14px 6px}.sub{font-size:15px;color:#555;margin:-6px 0 12px}
+.ops.n .op{min-height:64px;font-size:24px}
+.esc{display:flex;justify-content:space-between;font-size:14px;color:#555;margin-top:8px}
+textarea{width:100%;font:inherit;font-size:18px;border:3px solid var(--n);border-radius:14px;padding:12px;min-height:92px;resize:none;background:var(--bg);color:var(--n)}
+textarea:focus,.op:focus-visible,#enviar:focus-visible{outline:4px solid var(--o);outline-offset:2px}
+.cta{font-size:14px;color:#555;margin-top:6px;display:flex;justify-content:space-between}
+#enviar{width:100%;background:var(--o);border:3px solid var(--n);border-radius:16px;padding:18px;font-family:Bungee,sans-serif;font-size:22px;box-shadow:6px 6px 0 var(--n)}
+#enviar:disabled{background:#ddd;color:#888;box-shadow:none}
+#msg{color:#C4001A;font-size:16px;margin:10px 2px;min-height:20px}
+.fin{text-align:center;padding:40px 10px}
+.fin .big{font-size:72px}
+.fin h1{font-size:30px;margin:14px 0 10px;color:var(--p)}
+.fin p{font-size:20px;line-height:1.3}
+.anon{text-align:center;font-size:14px;color:#555;margin-top:16px}
+</style></head><body><main>
+<header><h1>¿Y hoy? Encuesta en vivo</h1><p>3 preguntas · 30 segundos · anónima</p></header>
+<form id="f">
+ <section class="q"><h2><span>1</span>¿Con qué frecuencia usas IA en tu trabajo?</h2>
+  <div class="ops" id="q1">
+   <button type="button" class="op" data-v="nunca">Nunca</button>
+   <button type="button" class="op" data-v="a_veces">A veces</button>
+   <button type="button" class="op" data-v="casi_todos">Casi todos los días</button>
+   <button type="button" class="op" data-v="todos_los_dias">Todos los días</button>
+  </div></section>
+ <section class="q"><h2><span>2</span>¿Qué tan útil te ha sido?</h2>
+  <div class="ops n" id="q2"></div>
+  <div class="esc"><span>1 = nada útil</span><span>5 = muy útil</span></div></section>
+ <section class="q"><h2><span>3</span>¿Qué haces con IA?</h2>
+  <p class="sub">Marca todas las que uses</p>
+  <div class="ops dos" id="q3">
+   <button type="button" class="op" data-v="investigar">🔎 Investigar</button>
+   <button type="button" class="op" data-v="redactar">✍️ Redactar</button>
+   <button type="button" class="op" data-v="archivos">📎 Analizar archivos</button>
+   <button type="button" class="op" data-v="planillas">📊 Planillas</button>
+   <button type="button" class="op" data-v="resumir">📝 Resumir</button>
+   <button type="button" class="op" data-v="imagenes">🎨 Crear imágenes</button>
+  </div></section>
+ <div id="msg" role="alert"></div>
+ <button id="enviar" type="submit" disabled>Enviar</button>
+ <p class="anon">No pedimos nombre ni correo.</p>
+</form>
+<div class="fin" id="fin" hidden><div class="big">🙌</div><h1>¡Gracias!</h1><p>Tu respuesta ya está sumada.<br>Mira la pantalla: los resultados se actualizan en vivo.</p></div>
+</main>
+<script src="/encuesta/config.js"></script><script src="/encuesta/api.js"></script>
+<script>
+const $ = s => document.querySelector(s), id = window.ENCUESTA.id, HECHO = "encuesta_ok_" + id;
+const q2 = $("#q2"); for(let i=1;i<=5;i++) q2.insertAdjacentHTML("beforeend", `<button type="button" class="op" data-v="${i}">${i}</button>`);
+const val = {q1:null, q2:null, q3:new Set()};
+function fin(){ $("#f").hidden = true; $("#fin").hidden = false; }
+// Una respuesta por celular y por charla: la marca guarda el inicio de la sesión vigente.
+async function yaRespondio(){
+  const m = localStorage.getItem(HECHO); if(!m) return false;
+  try{ const r = await api.resultados(); return !r.desde || m === r.desde; }catch(e){ return true; }
+}
+yaRespondio().then(si => { if(si) fin(); });
+const listo = () => $("#enviar").disabled = !(val.q1 && val.q2 && (val.q3.size || val.q1 === "nunca"));
+["q1","q2"].forEach(k => document.getElementById(k).addEventListener("click", e => {
+  const b = e.target.closest(".op"); if(!b) return;
+  document.querySelectorAll("#"+k+" .op").forEach(x => x.setAttribute("aria-pressed", x===b));
+  val[k] = b.dataset.v; listo();
+}));
+$("#q3").addEventListener("click", e => {
+  const b = e.target.closest(".op"); if(!b) return;
+  const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on);
+  on ? val.q3.add(b.dataset.v) : val.q3.delete(b.dataset.v); listo();
+});
+$("#f").addEventListener("submit", async e => {
+  e.preventDefault(); const b = $("#enviar"); b.disabled = true; b.textContent = "Enviando…"; $("#msg").textContent = "";
+  try{
+    await api.responder(val.q1, +val.q2, [...val.q3]);
+    fin(); let d = "x"; try{ d = (await api.resultados()).desde || "x"; }catch(_){} localStorage.setItem(HECHO, d);
+  }catch(err){ $("#msg").textContent = "No se pudo enviar. Revisa tu conexión e intenta de nuevo."; b.disabled = false; b.textContent = "Enviar"; }
+});
+</script></body></html>

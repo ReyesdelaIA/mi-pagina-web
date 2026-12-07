@@ -256,6 +256,14 @@
     {
       "source": "/pack-claude",
       "destination": "/talleres/claude.html"
+    },
+    {
+      "source": "/encuesta",
+      "destination": "/encuesta/index.html"
+    },
+    {
+      "source": "/encuesta/pantalla",
+      "destination": "/encuesta/pantalla.html"
     }
   ],
   "headers": [

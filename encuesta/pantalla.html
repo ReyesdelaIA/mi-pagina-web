@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Resultados en vivo · Taller IA</title>
+<link rel="stylesheet" href="/encuesta/base.css">
+<style>
+body{background:#fff;overflow:hidden;font-size:1.25vw}
+.wrap{height:100vh;padding:2.6vh 2.6vw 2.2vh;display:grid;grid-template-rows:auto 1fr auto;gap:2vh}
+.top{display:flex;align-items:center;justify-content:space-between;gap:2vw}
+.top h1{font-size:3vw;line-height:1.05}
+.top h1 em{font-style:normal;color:var(--p)}
+.live{display:inline-block;width:1.1vw;height:1.1vw;border-radius:50%;background:var(--r);margin-right:.8vw;animation:pu 1.4s infinite}
+@keyframes pu{50%{opacity:.25}}
+.cont{background:var(--n);color:#fff;border-radius:1.2vw;padding:1vh 1.6vw;display:flex;align-items:baseline;gap:.8vw;box-shadow:.5vw .5vw 0 var(--p)}
+.cont b{font:400 3.6vw/1 Bungee,sans-serif;color:var(--y);font-variant-numeric:tabular-nums}
+.cont span{font-size:1.5vw}
+.grid{display:grid;grid-template-columns:1fr 1fr 1.05fr;gap:1.8vw;min-height:0}
+.card{background:#fff;border:.25vw solid var(--n);border-radius:1.6vw;padding:2.2vh 1.6vw;box-shadow:.6vw .6vw 0 var(--p);display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.card h2{font-size:1.45vw;line-height:1.15;margin-bottom:2vh;display:flex;gap:.8vw}
+.card h2 span{color:var(--p)}
+.bars{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:1.5vh}
+.bar .lab{display:flex;justify-content:space-between;align-items:baseline;font-size:1.7vw;margin-bottom:.8vh}
+.bar .lab b{font:400 2.6vw/1 Bungee,sans-serif;color:var(--p);font-variant-numeric:tabular-nums}
+.bar .lab small{font-size:1.1vw;color:#555;margin-left:.6vw}
+.track{height:5vh;background:var(--bg);border-radius:1vw;overflow:hidden}
+.fill{height:100%;width:0;background:var(--p);border-radius:1vw;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.bar.top1 .fill{background:var(--o)}
+.bars.usos .track{height:3vh}.bars.usos .lab{font-size:1.5vw;margin-bottom:.4vh}.bars.usos .lab b{font-size:2vw}
+#bars .track{height:4.2vh}
+.prom{text-align:center}
+.prom b{font:400 8.5vw/1 Bungee,sans-serif;color:var(--p);font-variant-numeric:tabular-nums}
+.prom span{display:block;font-size:1.4vw;color:#555;margin-top:.5vh}
+.hist{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:1vw;align-items:end;margin-top:2vh;min-height:0}
+.hc{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.hc i{display:block;width:100%;background:var(--p);border-radius:.4vw .4vw 0 0;min-height:.4vh;height:0;transition:height .9s cubic-bezier(.2,.8,.2,1)}
+.hc small{font:400 1.2vw/1 Bungee,sans-serif;margin-top:.8vh}
+.hc u{text-decoration:none;font-size:1vw;color:#555;margin-bottom:.4vh;min-height:1.2vw}
+.nube{flex:1;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:.6vh 1.1vw;min-height:0;overflow:hidden}
+.nube span{font-family:Bungee,sans-serif;text-transform:uppercase;line-height:1.05;transition:font-size .6s}
+.ult{margin-top:1.5vh;background:var(--bg);border-radius:1vw;padding:1.2vh 1.2vw;font-size:1.35vw;min-height:5.6vh;display:flex;align-items:center;gap:.8vw}
+.ult i{font-style:normal;font-size:1.6vw}
+.vacio{flex:1;display:grid;place-items:center;color:#777;font-size:1.5vw;text-align:center}
+.pie{display:flex;align-items:stretch;gap:1.8vw}
+.strip{flex:1;background:var(--p);color:#fff;border-radius:1.2vw;padding:1.4vh 1.6vw;font-size:1.7vw;display:flex;gap:1.2vw;align-items:center;box-shadow:.5vw .5vw 0 var(--n)}
+.strip .tag{font:400 1.2vw/1 Bungee,sans-serif;background:var(--y);color:#000;padding:.9vh .9vw .7vh;border-radius:.6vw;white-space:nowrap;text-transform:uppercase}
+.strip b{font-weight:400;color:var(--y)}
+.qr{display:flex;align-items:center;gap:1vw;border:.25vw solid var(--n);border-radius:1.2vw;padding:.8vh 1vw}
+.qr img{height:9vh;width:9vh;display:block}
+.qr div{font-size:1.15vw;line-height:1.25}
+.qr div b{display:block;font:400 1.25vw/1.2 Bungee,sans-serif;color:var(--p)}
+#ctl{position:fixed;left:50%;transform:translateX(-50%);top:.4vh;opacity:.55;display:none;gap:.5vw;z-index:9}
+#ctl button{font:inherit;font-size:14px;padding:6px 10px;border:2px solid var(--n);background:#fff;border-radius:8px;cursor:pointer}
+body.admin #ctl{display:flex}
+#aviso{position:fixed;left:50%;bottom:1vh;transform:translateX(-50%);background:#C4001A;color:#fff;padding:.6vh 1vw;border-radius:.6vw;font-size:1.1vw}
+</style></head><body>
+<div id="ctl"><button id="reset">Reiniciar para la próxima charla</button><button id="fs">Pantalla completa</button></div>
+<div class="wrap">
+ <div class="top"><h1><span class="live"></span>¿Y hoy? <em>Resultados en vivo</em></h1>
+  <div class="cont"><b id="total">0</b><span>respuestas</span></div></div>
+ <div class="grid">
+  <section class="card"><h2><span>1</span>¿Con qué frecuencia usas IA en tu trabajo?</h2><div class="bars" id="bars"></div></section>
+  <section class="card"><h2><span>2</span>¿Qué tan útil te ha sido?</h2>
+   <div class="prom"><b id="prom">–</b><span>promedio, de 1 a 5</span></div><div class="hist" id="hist"></div></section>
+  <section class="card"><h2><span>3</span>¿Qué haces con IA?</h2><div class="bars usos" id="usos"></div></section>
+ </div>
+ <div class="pie">
+  <div class="strip"><span class="tag">Hace un año</span><span><b>78%</b> la ocupaba poco · NPS <b>−11</b>. ¿Cuánto cambió?</span></div>
+  <div class="qr"><img src="/encuesta/qr.svg" alt="Código QR de la encuesta" onerror="this.style.display='none'"><div><b>¿Aún no respondes?</b>Escanea el código<br><span id="dir"></span></div></div>
+ </div>
+</div>
+<div id="aviso" hidden>Sin conexión. Reintentando…</div>
+<script src="/encuesta/config.js"></script><script src="/encuesta/api.js"></script>
+<script>
+const $ = s => document.querySelector(s), qs = new URLSearchParams(location.search), clave = qs.get("k");
+if(clave || api.demo) document.body.classList.add("admin");
+$("#dir").textContent = "reyesia.com/encuesta";
+const F = [["nunca","Nunca"],["a_veces","A veces"],["casi_todos","Casi todos los días"],["todos_los_dias","Todos los días"]];
+const U = {investigar:"🔎 Investigar", redactar:"✍️ Redactar", archivos:"📎 Analizar archivos", planillas:"📊 Planillas", resumir:"📝 Resumir", imagenes:"🎨 Crear imágenes"};
+const fila = (id,l) => `<div class="bar" id="${id}"><div class="lab"><span>${l}</span><span><b>0%</b><small></small></span></div><div class="track"><div class="fill"></div></div></div>`;
+$("#bars").innerHTML = F.map(([k,l]) => fila("b_"+k, l)).join("");
+$("#usos").innerHTML = Object.entries(U).map(([k,l]) => fila("u_"+k, l)).join("");
+$("#hist").innerHTML = Array.from({length:5},(_,i)=>`<div class="hc"><u></u><i></i><small>${i+1}</small></div>`).join("");
+function barra(el, n, t, top){ const p = t ? Math.round(n*100/t) : 0;
+  el.querySelector("b").textContent = p + "%"; el.querySelector("small").textContent = t ? "(" + n + ")" : "";
+  el.querySelector(".fill").style.width = p + "%"; el.classList.toggle("top1", top); }
+function pinta(r){
+  const t = r.total || 0; $("#total").textContent = t;
+  const max = Math.max(...F.map(([k]) => r.frecuencia[k] || 0));
+  F.forEach(([k]) => { const n = r.frecuencia[k] || 0; barra($("#b_"+k), n, t, t > 0 && n === max); });
+  $("#prom").textContent = r.promedio == null ? "–" : (+r.promedio).toFixed(1).replace(".", ",");
+  const um = Math.max(1, ...r.utilidad);
+  document.querySelectorAll("#hist .hc").forEach((c,i) => { const n = r.utilidad[i] || 0;
+    c.querySelector("i").style.height = (n*100/um*0.82) + "%"; c.querySelector("u").textContent = n || ""; });
+  const us = r.usos || {}, mu = Math.max(...Object.keys(U).map(k => us[k] || 0));
+  const orden = Object.keys(U).sort((a,b) => (us[b]||0) - (us[a]||0));
+  orden.forEach((k,i) => { const el = $("#u_"+k); el.style.order = i; barra(el, us[k] || 0, t, t > 0 && (us[k]||0) === mu && mu > 0); });
+}
+async function tick(){ try{ pinta(await api.resultados()); $("#aviso").hidden = true; }catch(e){ $("#aviso").hidden = false; } }
+tick(); setInterval(tick, 2500);
+$("#fs").onclick = () => document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+let arm = 0;
+$("#reset").onclick = async e => { const b = e.target;
+  if(Date.now() - arm > 4000){ arm = Date.now(); b.textContent = "¿Seguro? Haz clic otra vez"; setTimeout(() => b.textContent = "Reiniciar para la próxima charla", 4000); return; }
+  arm = 0; try{ const ok = await api.reiniciar(clave); b.textContent = ok ? "Listo, contador en cero" : "Clave incorrecta"; }catch(x){ b.textContent = "No se pudo reiniciar"; }
+  setTimeout(() => b.textContent = "Reiniciar para la próxima charla", 3000); tick(); };
+if(api.demo && qs.get("demo")){ api.reiniciar(); api.sembrar(+qs.get("demo") || 120); }
+</script></body></html>
