@@ -15,6 +15,7 @@ body{background:#fff;overflow:hidden;font-size:1.25vw}
 .cont{background:var(--n);color:#fff;border-radius:1.2vw;padding:1vh 1.6vw;display:flex;align-items:baseline;gap:.8vw;box-shadow:.5vw .5vw 0 var(--p)}
 .cont b{font:400 3.6vw/1 Bungee,sans-serif;color:var(--y);font-variant-numeric:tabular-nums}
 .cont span{font-size:1.5vw}
+.marca{background:var(--n);border-radius:1vw;padding:.4vh 1vw;display:flex;align-items:center}.marca img{height:6.2vh;display:block}
 .der{display:flex;align-items:center;gap:1.4vw}
 .modo{display:flex;border:.2vw solid var(--n);border-radius:1vw;overflow:hidden}
 .modo button{font:inherit;font-size:1.15vw;padding:1vh 1vw;border:0;background:#fff;color:var(--n);cursor:pointer}
@@ -63,7 +64,7 @@ body.admin #ctl{display:flex}
 <div id="ctl"><button id="reset">Reiniciar para la próxima charla</button><button id="reset0">Borrar pruebas (acumulado en cero)</button><button id="fs">Pantalla completa</button></div>
 <div class="wrap">
  <div class="top"><h1><span class="live"></span>¿Y hoy? <em>Resultados en vivo</em></h1>
-  <div class="der"><div class="modo" role="group" aria-label="Qué respuestas mostrar"><button id="m0" aria-pressed="true">Esta charla</button><button id="m1" aria-pressed="false">Acumulado</button></div>
+  <div class="der"><div class="marca"><img src="/logo%20reyes%20IA%20horizontal%20blanco.png" alt="Reyes IA"></div><div class="modo" role="group" aria-label="Qué respuestas mostrar"><button id="m0" aria-pressed="true">Esta charla</button><button id="m1" aria-pressed="false">Acumulado</button></div>
   <div class="cont"><b id="total">0</b><span id="tlab">respuestas</span></div></div></div>
  <div class="grid">
   <section class="card"><h2><span>1</span>¿Con qué frecuencia usas IA en tu trabajo?</h2><div class="bars" id="bars"></div></section>
