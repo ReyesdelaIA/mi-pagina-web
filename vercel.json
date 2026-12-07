@@ -264,6 +264,14 @@
     {
       "source": "/encuesta/pantalla",
       "destination": "/encuesta/pantalla.html"
+    },
+    {
+      "source": "/encuesta/:ev([a-z0-9-]+)/pantalla",
+      "destination": "/encuesta/pantalla.html"
+    },
+    {
+      "source": "/encuesta/:ev([a-z0-9-]+)",
+      "destination": "/encuesta/index.html"
     }
   ],
   "headers": [

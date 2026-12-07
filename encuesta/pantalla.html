@@ -15,6 +15,12 @@ body{background:#fff;overflow:hidden;font-size:1.25vw}
 .cont{background:var(--n);color:#fff;border-radius:1.2vw;padding:1vh 1.6vw;display:flex;align-items:baseline;gap:.8vw;box-shadow:.5vw .5vw 0 var(--p)}
 .cont b{font:400 3.6vw/1 Bungee,sans-serif;color:var(--y);font-variant-numeric:tabular-nums}
 .cont span{font-size:1.5vw}
+.der{display:flex;align-items:center;gap:1.4vw}
+.modo{display:flex;border:.2vw solid var(--n);border-radius:1vw;overflow:hidden}
+.modo button{font:inherit;font-size:1.15vw;padding:1vh 1vw;border:0;background:#fff;color:var(--n);cursor:pointer}
+.modo button[aria-pressed=true]{background:var(--p);color:#fff}
+.modo button:focus-visible{outline:.25vw solid var(--o);outline-offset:-.25vw}
+body.acum .cont{background:var(--p);box-shadow:.5vw .5vw 0 var(--n)}
 .grid{display:grid;grid-template-columns:1fr 1fr 1.05fr;gap:1.8vw;min-height:0}
 .card{background:#fff;border:.25vw solid var(--n);border-radius:1.6vw;padding:2.2vh 1.6vw;box-shadow:.6vw .6vw 0 var(--p);display:flex;flex-direction:column;min-height:0;overflow:hidden}
 .card h2{font-size:1.45vw;line-height:1.15;margin-bottom:2vh;display:flex;gap:.8vw}
@@ -54,10 +60,11 @@ body{background:#fff;overflow:hidden;font-size:1.25vw}
 body.admin #ctl{display:flex}
 #aviso{position:fixed;left:50%;bottom:1vh;transform:translateX(-50%);background:#C4001A;color:#fff;padding:.6vh 1vw;border-radius:.6vw;font-size:1.1vw}
 </style></head><body>
-<div id="ctl"><button id="reset">Reiniciar para la próxima charla</button><button id="fs">Pantalla completa</button></div>
+<div id="ctl"><button id="reset">Reiniciar para la próxima charla</button><button id="reset0">Borrar pruebas (acumulado en cero)</button><button id="fs">Pantalla completa</button></div>
 <div class="wrap">
  <div class="top"><h1><span class="live"></span>¿Y hoy? <em>Resultados en vivo</em></h1>
-  <div class="cont"><b id="total">0</b><span>respuestas</span></div></div>
+  <div class="der"><div class="modo" role="group" aria-label="Qué respuestas mostrar"><button id="m0" aria-pressed="true">Esta charla</button><button id="m1" aria-pressed="false">Acumulado</button></div>
+  <div class="cont"><b id="total">0</b><span id="tlab">respuestas</span></div></div></div>
  <div class="grid">
   <section class="card"><h2><span>1</span>¿Con qué frecuencia usas IA en tu trabajo?</h2><div class="bars" id="bars"></div></section>
   <section class="card"><h2><span>2</span>¿Qué tan útil te ha sido?</h2>
@@ -65,8 +72,8 @@ body.admin #ctl{display:flex}
   <section class="card"><h2><span>3</span>¿Qué haces con IA?</h2><div class="bars usos" id="usos"></div></section>
  </div>
  <div class="pie">
-  <div class="strip"><span class="tag">Hace un año</span><span><b>78%</b> la ocupaba poco · NPS <b>−11</b>. ¿Cuánto cambió?</span></div>
-  <div class="qr"><img src="/encuesta/qr.svg" alt="Código QR de la encuesta" onerror="this.style.display='none'"><div><b>¿Aún no respondes?</b>Escanea el código<br><span id="dir"></span></div></div>
+  <div class="strip" id="strip"><span class="tag" id="ftag"></span><span id="ftxt"></span></div>
+  <div class="qr"><img id="qrimg" alt="Código QR de la encuesta" onerror="this.style.display='none'"><div><b>¿Aún no respondes?</b>Escanea el código<br><span id="dir"></span></div></div>
  </div>
 </div>
 <div id="aviso" hidden>Sin conexión. Reintentando…</div>
@@ -74,7 +81,9 @@ body.admin #ctl{display:flex}
 <script>
 const $ = s => document.querySelector(s), qs = new URLSearchParams(location.search), clave = qs.get("k");
 if(clave || api.demo) document.body.classList.add("admin");
-$("#dir").textContent = "reyesia.com/encuesta";
+$("#dir").textContent = "reyesia.com/encuesta" + ENCUESTA.ruta;
+$("#qrimg").src = "/encuesta/qr" + (ENCUESTA.ruta ? "-" + ENCUESTA.ruta.slice(1) : "") + ".svg";
+let acum = false;
 const F = [["nunca","Nunca"],["a_veces","A veces"],["casi_todos","Casi todos los días"],["todos_los_dias","Todos los días"]];
 const U = {investigar:"🔎 Investigar", redactar:"✍️ Redactar", archivos:"📎 Analizar archivos", planillas:"📊 Planillas", resumir:"📝 Resumir", imagenes:"🎨 Crear imágenes"};
 const fila = (id,l) => `<div class="bar" id="${id}"><div class="lab"><span>${l}</span><span><b>0%</b><small></small></span></div><div class="track"><div class="fill"></div></div></div>`;
@@ -84,8 +93,13 @@ $("#hist").innerHTML = Array.from({length:5},(_,i)=>`<div class="hc"><u></u><i><
 function barra(el, n, t, top){ const p = t ? Math.round(n*100/t) : 0;
   el.querySelector("b").textContent = p + "%"; el.querySelector("small").textContent = t ? "(" + n + ")" : "";
   el.querySelector(".fill").style.width = p + "%"; el.classList.toggle("top1", top); }
+const esc = x => x.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 function pinta(r){
   const t = r.total || 0; $("#total").textContent = t;
+  $("#tlab").textContent = acum ? "respuestas en " + (r.lotes || 1) + (r.lotes == 1 ? " charla" : " charlas") : "respuestas";
+  const st = $("#strip"); st.style.visibility = r.franja_texto ? "visible" : "hidden";
+  if(r.franja_texto){ $("#ftag").textContent = r.franja_etiqueta || ""; $("#ftag").hidden = !r.franja_etiqueta;
+    $("#ftxt").innerHTML = esc(r.franja_texto).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"); }
   const max = Math.max(...F.map(([k]) => r.frecuencia[k] || 0));
   F.forEach(([k]) => { const n = r.frecuencia[k] || 0; barra($("#b_"+k), n, t, t > 0 && n === max); });
   $("#prom").textContent = r.promedio == null ? "–" : (+r.promedio).toFixed(1).replace(".", ",");
@@ -96,13 +110,18 @@ function pinta(r){
   const orden = Object.keys(U).sort((a,b) => (us[b]||0) - (us[a]||0));
   orden.forEach((k,i) => { const el = $("#u_"+k); el.style.order = i; barra(el, us[k] || 0, t, t > 0 && (us[k]||0) === mu && mu > 0); });
 }
-async function tick(){ try{ pinta(await api.resultados()); $("#aviso").hidden = true; }catch(e){ $("#aviso").hidden = false; } }
+function modo(v){ acum = v; document.body.classList.toggle("acum", v);
+  $("#m0").setAttribute("aria-pressed", !v); $("#m1").setAttribute("aria-pressed", v); tick(); }
+$("#m0").onclick = () => modo(false); $("#m1").onclick = () => modo(true);
+async function tick(){ try{ pinta(await api.resultados(acum)); $("#aviso").hidden = true; }catch(e){ $("#aviso").hidden = false; } }
 tick(); setInterval(tick, 2500);
 $("#fs").onclick = () => document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
-let arm = 0;
-$("#reset").onclick = async e => { const b = e.target;
-  if(Date.now() - arm > 4000){ arm = Date.now(); b.textContent = "¿Seguro? Haz clic otra vez"; setTimeout(() => b.textContent = "Reiniciar para la próxima charla", 4000); return; }
-  arm = 0; try{ const ok = await api.reiniciar(clave); b.textContent = ok ? "Listo, contador en cero" : "Clave incorrecta"; }catch(x){ b.textContent = "No se pudo reiniciar"; }
-  setTimeout(() => b.textContent = "Reiniciar para la próxima charla", 3000); tick(); };
+function boton(id, txt, todo){ let arm = 0; const b = $(id);
+  b.onclick = async () => {
+    if(Date.now() - arm > 4000){ arm = Date.now(); b.textContent = "¿Seguro? Haz clic otra vez"; setTimeout(() => { if(arm) b.textContent = txt; }, 4000); return; }
+    arm = 0; try{ const ok = await api.reiniciar(clave, todo); b.textContent = ok ? "Listo, en cero" : "Clave incorrecta"; }catch(x){ b.textContent = "No se pudo"; }
+    setTimeout(() => b.textContent = txt, 3000); modo(false); }; }
+boton("#reset", "Reiniciar para la próxima charla", false);
+boton("#reset0", "Borrar pruebas (acumulado en cero)", true);
 if(api.demo && qs.get("demo")){ api.reiniciar(); api.sembrar(+qs.get("demo") || 120); }
 </script></body></html>

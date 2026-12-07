@@ -19,10 +19,10 @@
       if(demo){ const a = leer(); a.push({f,u,x}); localStorage.setItem(K, JSON.stringify(a)); return Promise.resolve(); }
       return rpc("encuesta_responder", {p_encuesta:C.id, p_frecuencia:f, p_utilidad:u, p_usos:x});
     },
-    resultados(){ return demo ? Promise.resolve(resumen(leer())) : rpc("encuesta_resultados", {p_encuesta:C.id}); },
-    reiniciar(clave){
+    resultados(acum){ return demo ? Promise.resolve(resumen(leer())) : rpc("encuesta_resultados", {p_encuesta:C.id, p_acumulado:!!acum}); },
+    reiniciar(clave, todo){
       if(demo){ localStorage.removeItem(K); return Promise.resolve(true); }
-      return rpc("encuesta_reiniciar", {p_encuesta:C.id, p_clave:clave});
+      return rpc("encuesta_reiniciar", {p_encuesta:C.id, p_clave:clave, p_todo:!!todo});
     },
     sembrar(n){ const a = leer(), w = [1,3,3,4];
       for(let i=0;i<n;i++){ let j = Math.random()*11; const fi = j<1?0:j<4?1:j<7?2:3;
