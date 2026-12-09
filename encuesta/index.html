@@ -20,7 +20,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .op{border:3px solid var(--n);background:var(--bg);border-radius:14px;padding:16px 10px;font-size:20px;min-height:58px}
 .ops.n .op{padding:0;font-family:Bungee,sans-serif;font-size:21px}
 .op[aria-pressed=true]{background:var(--p);color:#fff;border-color:var(--p);box-shadow:0 0 0 3px var(--y)}
-.ops.dos{grid-template-columns:1fr 1fr}.ops.dos .op{font-size:17px;padding:14px 6px}.sub{font-size:15px;color:#555;margin:-6px 0 12px}
+.ops.dos{grid-template-columns:1fr 1fr}.ops.dos .op{font-size:17px;padding:14px 6px}.ops.dos .ancha{grid-column:1/-1}.sub{font-size:15px;color:#555;margin:-6px 0 12px}
 .ops.n .op{min-height:64px;font-size:24px}
 .esc{display:flex;justify-content:space-between;font-size:14px;color:#555;margin-top:8px}
 textarea{width:100%;font:inherit;font-size:18px;border:3px solid var(--n);border-radius:14px;padding:12px;min-height:92px;resize:none;background:var(--bg);color:var(--n)}
@@ -56,6 +56,7 @@ textarea:focus,.op:focus-visible,#enviar:focus-visible{outline:4px solid var(--o
    <button type="button" class="op" data-v="planillas">📊 Planillas</button>
    <button type="button" class="op" data-v="resumir">📝 Resumir</button>
    <button type="button" class="op" data-v="imagenes">🎨 Crear imágenes</button>
+   <button type="button" class="op ancha" data-v="automatizar">⚙️ Automatizar procesos</button>
   </div></section>
  <div id="msg" role="alert"></div>
  <button id="enviar" type="submit" disabled>Enviar</button>

@@ -1,6 +1,6 @@
 (function(){
   const C = window.ENCUESTA, demo = !C.url;
-  const FK = ["nunca","a_veces","casi_todos","todos_los_dias"], UK = ["investigar","redactar","archivos","planillas","resumir","imagenes"];
+  const FK = ["nunca","a_veces","casi_todos","todos_los_dias"], UK = ["investigar","redactar","archivos","planillas","resumir","imagenes","automatizar"];
   async function rpc(fn, args){
     const r = await fetch(C.url + "/rest/v1/rpc/" + fn, {method:"POST",
       headers:{apikey:C.key, "Content-Type":"application/json"}, body: JSON.stringify(args||{})});
@@ -26,7 +26,7 @@
     },
     sembrar(n){ const a = leer(), w = [1,3,3,4];
       for(let i=0;i<n;i++){ let j = Math.random()*11; const fi = j<1?0:j<4?1:j<7?2:3;
-        a.push({f:FK[fi], u:Math.min(5, 2+(Math.random()*4|0)), x: fi ? UK.filter((_,q) => Math.random() < [.7,.8,.45,.35,.6,.25][q]) : []}); }
+        a.push({f:FK[fi], u:Math.min(5, 2+(Math.random()*4|0)), x: fi ? UK.filter((_,q) => Math.random() < [.7,.8,.45,.35,.6,.25,.3][q]) : []}); }
       localStorage.setItem(K, JSON.stringify(a)); }
   };
 })();
