@@ -2,10 +2,6 @@
   "outputDirectory": ".",
   "rewrites": [
     {
-      "source": "/hidroestudios",
-      "destination": "https://hidroestudios-lagunillas.vercel.app/"
-    },
-    {
       "source": "/newell",
       "destination": "/newell/index.html"
     },
