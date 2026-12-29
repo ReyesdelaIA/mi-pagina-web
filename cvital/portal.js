@@ -31,10 +31,10 @@ const TALLERES = [
     },
     quiz: [
       { q: "Una persona de tu equipo copia y pega lo que le entrega la IA, sin leerlo. ¿Qué verdad del uso responsable se está saltando?", opts: ["Que la IA ahorra tiempo en tareas repetitivas", "Que la IA es un gran complemento y un pésimo reemplazo", "Que cualquiera puede usarla, sin ser programador", "Que conviene pagar siempre la versión premium"], correct: 1, explain: "Quien la ocupa como reemplazo, con lógica de copiar y pegar, no aprende ni evoluciona. La prueba: si no puedes explicar con tus palabras lo que entregaste, la ocupaste como reemplazo." },
-      { q: "Escribes «trabajo en CVital, ayúdame a vender más» y la respuesta sale genérica. ¿Qué es lo primero que cambiarías?", opts: ["Pedírselo en inglés, porque responde mejor", "Repetir el mismo prompt hasta que mejore", "Pasarte a otra herramienta de IA", "Agregar contexto: qué proyecto, para quién, contra quién compites y qué has probado"], correct: 3, explain: "Regla 1: el contexto lo es todo. Con el proyecto, el público, un competidor y hasta un link de referencia, la misma pregunta entrega algo que sí puedes usar." },
+      { q: "Escribes «trabajo en CVital, ayúdame a vender más» y la respuesta sale genérica. ¿Qué es lo primero que cambiarías?", opts: ["Pedírselo en inglés, porque la IA rinde mejor en ese idioma", "Mandar el mismo prompt varias veces, hasta que acierte", "Pedirle «sé más creativo y dame ideas más específicas»", "Contarle qué proyecto es, para quién y contra quién compites"], correct: 3, explain: "Regla 1: el contexto lo es todo. «Sé más específico» no sirve si ella no conoce los detalles. Con el proyecto, el público y un competidor, la misma pregunta entrega algo que sí puedes usar." },
       { q: "Le pides un informe para el directorio y le pasas solo un Excel, sin más instrucciones. ¿Qué va a pasar con los colores, el logo y el largo?", opts: ["Los va a decidir la herramienta por ti", "Va a ocupar automáticamente los de tu empresa", "Se va a negar hasta que se los indiques", "Va a entregar solo texto plano"], correct: 0, explain: "Todo lo que no defines, lo define ella. Regla 2: dale estructura. Tú mandas en el largo, el tono, el énfasis y el formato." },
-      { q: "La primera respuesta que te dio la IA quedó «más o menos». ¿Qué corresponde hacer?", opts: ["Usarla igual: la primera suele ser la mejor", "Borrar el chat y partir de cero", "Seguir la conversación: pedir cambios, contradecir y pedir otra versión", "Terminarla a mano sin decirle nada"], correct: 2, explain: "Regla 3: insistir, iterar, pimponear. Si te quedaste con la primera respuesta, seguramente la estás ocupando mal. Itera dos o tres veces siempre." },
-      { q: "Necesitas analizar un contrato con montos y datos de un subcontratista. ¿Cuál es la opción más segura?", opts: ["Una cuenta gratuita, pero borrando el chat al terminar", "La cuenta corporativa de la empresa, y anonimizando lo que no haga falta", "Tu cuenta personal, porque solo tú la ves", "Cualquiera: todas tratan los datos igual"], correct: 1, explain: "Las cuentas corporativas tienen políticas claras de no entrenar sus modelos con tu información; las gratuitas son más variables. Y si un nombre o un monto no aporta al análisis, reemplázalo por un marcador." }
+      { q: "La primera respuesta que te dio la IA quedó «más o menos». ¿Qué corresponde hacer?", opts: ["Usarla igual: la primera respuesta suele ser la mejor", "Borrar el chat y partir de cero con otra pregunta", "Decirle qué no te gustó y pedirle otra versión", "Terminarla a mano, porque ya dio lo que podía dar"], correct: 2, explain: "Regla 3: insistir, iterar, pimponear. Si te quedaste con la primera respuesta, seguramente la estás ocupando mal. Itera dos o tres veces siempre." },
+      { q: "Necesitas analizar un contrato con montos y datos de un subcontratista. ¿Cuál es la opción más segura?", opts: ["Una cuenta gratuita, pero borrando el chat al terminar", "La cuenta corporativa, y anonimizando lo que sobre", "Tu cuenta personal, porque solo tú entras a ella", "Cualquiera: por ley todas tratan los datos igual"], correct: 1, explain: "Las cuentas corporativas tienen políticas claras de no entrenar sus modelos con tu información; las gratuitas son más variables. Y si un nombre o un monto no aporta al análisis, reemplázalo por un marcador." }
     ]
   },
   {
@@ -58,10 +58,10 @@ const TALLERES = [
       cierre: "Si dictaste, tu prompt salió bastante más largo que el que habrías escrito. Esa diferencia de contexto es la que se nota en la respuesta."
     },
     quiz: [
-      { q: "¿Qué es Copilot, exactamente?", opts: ["Un modelo de lenguaje propio de Microsoft, rival de ChatGPT", "Un buscador de internet con respuestas más largas", "Un entorno de IA que ocupa motores de otros, como GPT, y se conecta con tu mundo Microsoft", "Una versión de ChatGPT que solo funciona en Excel"], correct: 2, explain: "Copilot no es un modelo: usa los motores de GPT y, en premium, también los de Claude. Su gracia es que se mete en tu ecosistema: Teams, Outlook, OneDrive y SharePoint." },
+      { q: "¿Qué es Copilot, exactamente?", opts: ["Un modelo de lenguaje creado por Microsoft para competir con GPT", "Un buscador de internet que redacta respuestas más largas", "Un entorno que usa motores como GPT, conectado a tu Microsoft", "Una versión de ChatGPT que funciona solo dentro de Office"], correct: 2, explain: "Copilot no es un modelo: usa los motores de GPT y, en premium, también los de Claude. Su gracia es que se mete en tu ecosistema: Teams, Outlook, OneDrive y SharePoint." },
       { q: "Venías conversando de fútbol y ahora vas a pedirle un informe para CVital. ¿Qué haces primero?", opts: ["Apretar Nuevo chat", "Escribir «olvida lo anterior» y seguir", "Eliminar todos los chats antiguos", "Nada: la herramienta se da cuenta sola"], correct: 0, explain: "En tu cabeza cambiaste de tema, pero la herramienta no se enteró y va a tratar de relacionar las dos cosas. Un tema, un chat. Y eliminar los antiguos no tiene mayor utilidad." },
       { q: "Vas a pedirle que revise un contrato con un subcontratista. ¿Qué razonamiento conviene elegir?", opts: ["Automático, porque siempre acierta", "Respuesta rápida, para no perder tiempo", "Da lo mismo: solo cambia el largo de la respuesta", "Razonamiento profundo, elegido a mano"], correct: 3, explain: "Si equivocarse tiene consecuencias, que piense más. El automático decide por ti, y puede irse por la respuesta rápida justo cuando necesitabas lo contrario." },
-      { q: "Le dijiste «memoriza lo siguiente» y te contestó «perfecto, lo recordaré». ¿Cómo sabes que de verdad quedó guardado?", opts: ["Porque lo dijo: con eso basta", "Porque aparece el aviso de memoria guardada o actualizada", "Porque el chat queda anclado arriba", "Porque te llega un correo de confirmación"], correct: 1, explain: "A veces dice que sí y no lo guardó. Si no aparece el aviso, no te confíes: insiste. Y para auditar, pregúntale «¿qué sabes de mí?»." },
+      { q: "Le dijiste «memoriza lo siguiente» y te contestó «perfecto, lo recordaré». ¿Cómo sabes que de verdad quedó guardado?", opts: ["Porque te lo confirmó por escrito en el chat", "Porque aparece el aviso de memoria actualizada", "Porque el chat queda guardado en tu historial", "Porque te llega un correo de confirmación"], correct: 1, explain: "A veces dice que sí y no lo guardó. Si no aparece el aviso, no te confíes: insiste. Y para auditar, pregúntale «¿qué sabes de mí?»." },
       { q: "¿Por qué dictar suele dar mejores resultados que escribir?", opts: ["Porque la IA entiende mejor el audio que el texto", "Porque el dictado activa el razonamiento profundo", "Porque en el mismo tiempo entregas mucho más contexto", "Porque así no quedan faltas de ortografía"], correct: 2, explain: "En los 25 segundos que tardas en escribir una línea, dictando entregas un párrafo entero de contexto. Y un buen prompt, por esencia, es largo." }
     ]
   },
@@ -86,11 +86,11 @@ const TALLERES = [
       cierre: "¿Tienes Copilot Basic? Haz el mismo ejercicio desde el chat: adjunta el Excel y pide las conclusiones. Pierdes la integración dentro de Office, no el análisis."
     },
     quiz: [
-      { q: "¿Qué gana una persona al pasar de Copilot Basic a Premium?", opts: ["Un correo corporativo con más espacio", "Poder conversar en español", "Elegir entre GPT y Claude, y tener Copilot dentro de las aplicaciones de Office", "Que las respuestas ya no haya que verificarlas"], correct: 2, explain: "Premium suma la elección de modelo, la integración en Office y una búsqueda más confiable en tus archivos. Lo que no cambia nunca: los datos importantes se verifican." },
+      { q: "¿Qué gana una persona al pasar de Copilot Basic a Premium?", opts: ["Poder usar Copilot en el celular y no solo en el computador", "Que sus datos dejen de usarse para entrenar los modelos", "Elegir entre GPT y Claude, y usar Copilot dentro de Office", "Que las respuestas ya no haya que verificarlas a mano"], correct: 2, explain: "Premium suma la elección de modelo, la integración en Office y una búsqueda más confiable en tus archivos. En el celular ya funciona con Basic, y los datos importantes se verifican siempre." },
       { q: "Tienes Premium y vas a analizar una planilla de costos de obra. Según lo que vimos, ¿qué modelo conviene?", opts: ["Claude", "GPT", "El automático, sin mirar", "Ninguno: Copilot no lee Excel"], correct: 0, explain: "La recomendación del taller: Claude para planillas y razonamiento general, GPT para presentaciones e imágenes. Es un punto de partida; si dudas, prueba con los dos y compara." },
-      { q: "Copilot se enreda con tu Excel de avance de obra. ¿Qué revisas primero?", opts: ["Que el archivo tenga menos de cien filas", "Que los títulos estén en mayúsculas", "Que tu computador tenga suficiente memoria", "Que la planilla esté ordenada: sin celdas combinadas ni encabezados dobles"], correct: 3, explain: "La estructura manda. Una tabla limpia, con un solo encabezado por columna, se entiende a la primera. Antes de culpar al prompt, ordena la planilla." },
-      { q: "¿Cuál es la forma más rápida de tener una buena presentación en PowerPoint con Copilot?", opts: ["Pedirle «hazme una presentación bonita»", "Entregarle un documento ya trabajado y pedirle que la arme a partir de ese archivo", "Pedirle las láminas de a una, en chats separados", "Copiar láminas de internet y pedirle que las resuma"], correct: 1, explain: "Con un documento de base, el contenido ya es tuyo y Copilot solo lo transforma. Partiendo de cero, lo rellena con generalidades." },
-      { q: "Le pides desde el chat que modifique un Word que está en tu OneDrive. ¿Qué te conviene hacer después?", opts: ["Descargar el resultado, para asegurarte de tener la versión corregida", "Nada: el archivo original siempre queda actualizado", "Eliminar el original de inmediato", "Pedirle que lo modifique una segunda vez"], correct: 0, explain: "Si editas dentro de Word, se guarda ahí mismo. Pero si lo pides desde el chat, no está garantizado que el archivo de OneDrive se sobrescriba. A la segura: descarga." }
+      { q: "Copilot se enreda con tu Excel de avance de obra. ¿Qué revisas primero?", opts: ["Que el archivo tenga menos de cien filas y pocas columnas", "Que los títulos estén en mayúsculas y sin tildes", "Que cada obra tenga su propio color en la planilla", "Que no tenga celdas combinadas ni encabezados dobles"], correct: 3, explain: "La estructura manda. Una tabla limpia, con un solo encabezado por columna, se entiende a la primera. Antes de culpar al prompt, ordena la planilla." },
+      { q: "¿Cuál es la forma más rápida de tener una buena presentación en PowerPoint con Copilot?", opts: ["Pedirle «hazme una presentación bonita y profesional»", "Pasarle un documento ya trabajado y pedirla desde ahí", "Pedirle las láminas de a una, cada una en un chat nuevo", "Darle solo el tema, para no limitar su creatividad"], correct: 1, explain: "Con un documento de base, el contenido ya es tuyo y Copilot solo lo transforma. Partiendo de cero, lo rellena con generalidades." },
+      { q: "Le pides desde el chat que modifique un Word que está en tu OneDrive. ¿Qué te conviene hacer después?", opts: ["Descargar el resultado, para tener la versión corregida", "Nada: el original siempre se actualiza automáticamente", "Eliminar el original, para que no haya dos versiones", "Pedirle el mismo cambio otra vez, para confirmarlo"], correct: 0, explain: "Si editas dentro de Word, se guarda ahí mismo. Pero si lo pides desde el chat, no está garantizado que el archivo de OneDrive se sobrescriba. A la segura: descarga." }
     ]
   },
   {
@@ -114,11 +114,11 @@ const TALLERES = [
       cierre: "Antes de construirlo, revisa si el Investigador o el Analista ya resuelven tu caso."
     },
     quiz: [
-      { q: "¿Cuál es la mejor señal de que una tarea merece un agente y no un chat?", opts: ["Que sea una tarea muy difícil", "Que lleves semanas escribiendo el mismo prompt largo", "Que tenga que ver con números", "Que la vayas a hacer una sola vez"], correct: 1, explain: "Si repites el mismo prompt, eso ya no es una conversación: es un procedimiento. Y los procedimientos se configuran una vez." },
-      { q: "Quieres un agente que detecte variaciones en las planillas de gestión de cada mes. ¿Qué le dejas cargado como conocimiento fijo?", opts: ["La planilla de referencia, contra la que va a comparar las nuevas", "Todas las planillas que existan en la empresa", "Nada: se las explicas cada vez", "Un pantallazo del último informe"], correct: 0, explain: "La base queda fija y tú solo subes la planilla nueva. El agente compara y te entrega variaciones, hallazgos y desviaciones, siempre con el mismo formato." },
-      { q: "Necesitas juntar todas las veces que un proyecto se atrasó, buscando en correos, reuniones y documentos. ¿Qué agente usas?", opts: ["El Analista, porque hay fechas de por medio", "Uno propio: los de fábrica no leen correos", "El Investigador, porque busca y sintetiza en muchas fuentes a la vez", "Ninguno: eso solo se hace a mano"], correct: 2, explain: "El Investigador recorre tu ecosistema y entrega un informe con citas. El Analista es para cuando ya tienes los archivos con datos y quieres cruzarlos. Ambos vienen con Premium." },
-      { q: "Hiciste un dashboard de avance de obra en HTML y quieres mandarlo por correo, sin adjuntos extra. ¿Qué nivel de la escalera necesitas?", opts: ["Nivel 1: HTML con el Excel aparte", "Nivel 5: conectado a datos en vivo", "Ninguno: un HTML no se puede mandar", "Nivel 3: con los datos incrustados en el archivo"], correct: 3, explain: "En el nivel 3 todo viaja en un solo archivo que se abre en cualquier navegador. El 1 obliga a mandar el Excel, y el 5 es innecesario si los datos no cambian solos." },
-      { q: "Quieres hacer preguntas sobre las bases, los planos en PDF y las minutas de una sola obra, sin que se mezcle con nada más. ¿Qué ocupas?", opts: ["Un chat largo, adjuntando todo de nuevo cada vez", "Un cuaderno con las fuentes de esa obra", "El modo temporal", "Un artefacto por cada documento"], correct: 1, explain: "Un cuaderno por proyecto: cargas las fuentes una vez y Copilot responde aterrizado en ellas, con citas." }
+      { q: "¿Cuál es la mejor señal de que una tarea merece un agente y no un chat?", opts: ["Que sea tan difícil que el chat no la resuelva", "Que lleves semanas repitiendo el mismo prompt", "Que tenga muchos números y poca redacción", "Que sea urgente y la necesites hoy mismo"], correct: 1, explain: "Si repites el mismo prompt, eso ya no es una conversación: es un procedimiento. Y los procedimientos se configuran una vez." },
+      { q: "Quieres un agente que detecte variaciones en las planillas de gestión de cada mes. ¿Qué le dejas cargado como conocimiento fijo?", opts: ["La planilla de referencia, para comparar las nuevas", "Todas las planillas de la empresa, para que sepa más", "La planilla nueva de cada mes, reemplazando la anterior", "Un pantallazo del último informe que hiciste a mano"], correct: 0, explain: "La base queda fija y tú solo subes la planilla nueva: si la reemplazaras cada mes, no tendría contra qué comparar. El agente compara y te entrega variaciones, hallazgos y desviaciones, siempre con el mismo formato." },
+      { q: "Necesitas juntar todas las veces que un proyecto se atrasó, buscando en correos, reuniones y documentos. ¿Qué agente usas?", opts: ["El Analista, porque hay fechas y plazos de por medio", "Uno propio, porque los de fábrica no leen correos", "El Investigador, porque recorre muchas fuentes a la vez", "Un cuaderno, porque ahí ya están todos tus correos"], correct: 2, explain: "El Investigador recorre tu ecosistema y entrega un informe con citas. El Analista es para cuando ya tienes los archivos con datos y quieres cruzarlos. Ambos vienen con Premium." },
+      { q: "Hiciste un dashboard de avance de obra en HTML y quieres mandarlo por correo, sin adjuntos extra. ¿Qué nivel de la escalera necesitas?", opts: ["Nivel 1: el HTML, con el Excel por separado", "Nivel 5: conectado a los datos en vivo", "Nivel 2: arrastrando el Excel cada vez", "Nivel 3: con los datos dentro del archivo"], correct: 3, explain: "En el nivel 3 todo viaja en un solo archivo que se abre en cualquier navegador. El 1 y el 2 necesitan el Excel aparte, y el 5 es innecesario si los datos no cambian solos." },
+      { q: "Quieres hacer preguntas sobre las bases, los planos en PDF y las minutas de una sola obra, sin que se mezcle con nada más. ¿Qué ocupas?", opts: ["Un chat largo, donde vas adjuntando cada archivo", "Un cuaderno con las fuentes de esa obra", "La memoria de Copilot", "Un artefacto por cada documento"], correct: 1, explain: "Un cuaderno por proyecto: cargas las fuentes una vez y Copilot responde aterrizado en ellas, con citas." }
     ]
   }
 ];
@@ -131,7 +131,19 @@ const IMG = '/cvital/img/';
 const AJUSTES = {
 
   /* ---------- Sesión 1 ---------- */
+  "ia-panorama": {
+    parche: [
+      ["Y ojo con la escala de tiempo", { texto: "Y ojo con la escala de tiempo: ChatGPT recién cumplió cuatro años. En ese rato la IA ya evolucionó muchísimo: está más inteligente, pierde menos contexto y entrega resultados que hace dos años eran impensables. Esto no va a parar de crecer, y por eso conviene subirse ahora." }]
+    ]
+  },
   "prompt-tres-reglas": {
+    // En el bloque compartido las capturas están corridas un puesto: acá cada
+    // una va junto a la regla que ilustra, y el iceberg sale una sola vez.
+    imgs: { "02-contexto.webp": "03-estructura.webp", "03-estructura.webp": "04-iterar.webp",
+            "04-iterar.webp": "05-pimponeo.webp", "05-pimponeo.webp": null },
+    parche: [
+      ["REGLA 1", { titulo: "Regla 1 — Dar suficiente contexto", texto: "El contexto lo es todo. El prompt «una niña y un perro» genera resultados genéricos y sin alma. En cambio, «una niña rubia con ojos azules de unos 7 años haciéndose una selfie con su perro salchicha color café claro, ambos sonríen entusiasmados, de fondo una casa mediterránea con maceteros y el mar a mediodía» entrega exactamente lo que querías." }]
+    ],
     extra: [
       { titulo: "Llevado a CVital", texto: "Prompt pobre: «trabajo en CVital, ayúdame a vender más». La herramienta no sabe qué vendes, a quién ni contra quién, así que te va a contestar lo mismo que a cualquier empresa del mundo." },
       { texto: "Prompt que sirve: «trabajo en CVital, constructora en Chile. Queremos mejorar las ventas de [PROYECTO], dirigido a [PÚBLICO]. Nuestro competidor directo es [COMPETIDOR], te dejo su link. Dame tres acciones para el próximo trimestre, en una tabla, con costo estimado y responsable»." },
@@ -144,7 +156,12 @@ const AJUSTES = {
   },
   "ia-mundo-real": {
     nombre: "Confidencialidad y regulaciones",
-    habilidad: "Confidencialidad",
+    descripcion: "Qué puedes subir y qué no, qué dicen las leyes, cómo no caer en un deepfake y hacia dónde va todo esto.",
+    portada: null,
+    lamina: { titulo: "¿Lo puedo subir?", sub: "Tres segundos de semáforo antes de adjuntar", cards: [
+      { tono: "verde", tag: "Dale", h: "Sin datos sensibles", p: "Súbelo tranquilo.", items: ["Información pública", "Textos y borradores propios", "Ideas y consultas generales"] },
+      { tono: "ambar", tag: "Con cuidado", h: "Con datos de terceros", p: "Cuenta corporativa, y anonimiza lo que sobre.", items: ["Contratos y cotizaciones", "Estados de pago", "Planillas con nombres o RUT"] },
+      { tono: "rojo", tag: "Alto", h: "En cuentas gratuitas", p: "Nada confidencial, ni «por esta vez».", items: ["Claves y accesos, en ninguna cuenta", "Datos personales", "Documentos internos"] } ] },
     desafio: {
       enunciado: "Toma un documento real —un contrato, una cotización, un estado de pago— y prepáralo antes de subirlo: reemplaza nombres, RUT y montos que no hagan falta por marcadores como [PROVEEDOR] o [MONTO]. Después pídele el análisis sobre esa versión.",
       prompt: "Te adjunto un documento anonimizado: los datos sensibles están reemplazados por marcadores entre corchetes. Resúmelo en 100 palabras y dime cuáles son los 3 puntos que debería revisar con más cuidado antes de firmarlo."
@@ -153,6 +170,10 @@ const AJUSTES = {
 
   /* ---------- Sesión 2 ---------- */
   "copilot-intro-activacion": {
+    parche: [
+      ["Dos versiones que conviene distinguir", { texto: "Dos versiones que conviene distinguir, y que en este programa llamamos Basic y Premium. Basic viene incluida con el correo de la empresa y se usa como chat, en el navegador y en el celular. Premium es la licencia de pago: cuesta alrededor de 20 lucas al mes por persona y mete a Copilot dentro de Word, Excel, PowerPoint, Outlook y Teams." }],
+      ["Arriba del chat hay un selector", { texto: "Arriba del chat hay un selector con dos modos: Web y Work (en algunas cuentas aparece como «Work IQ»). Es el interruptor más importante de Copilot y el que casi nadie mira." }]
+    ],
     extra: [
       { titulo: "¿Cuál plan tienes tú?", texto: "Mira abajo a la izquierda: al lado de tu nombre aparece si estás en el plan básico o en Premium. El básico viene incluido con el correo de la empresa. Es más limitado, pero es muchísimo mejor que nada." },
       { texto: "Según tu plan, algunos botones de estas capturas pueden no aparecerte, incluido el selector Work. No es que lo estés haciendo mal: es la licencia. En ese caso, adjunta el documento con el signo más y sigue igual." },
@@ -166,7 +187,7 @@ const AJUSTES = {
   "copilot-tour": {
     imgs: { "01-nuevo-chat.webp": IMG + "nuevo-chat.webp" },
     extra: [
-      { titulo: "Lo que preguntaron en el taller", texto: "¿Cuántos archivos aguanta? En el plan básico, tres por vez; en Premium, hasta diez. Si tienes que subir diez liquidaciones o diez informes en Basic, avísale antes: «te voy a subir 10 archivos de a tres; no hagas nada hasta que estén todos»." },
+      { titulo: "Lo que preguntaron en el taller", texto: "¿Cuántos archivos aguanta? Cuando lo vimos en clases eran tres por vez en el plan básico y hasta diez en Premium; Microsoft mueve estos límites seguido, así que fíjate en lo que te diga la pantalla. Si tienes que subir diez liquidaciones o diez informes en Basic, avísale antes: «te voy a subir 10 archivos de a tres; no hagas nada hasta que estén todos»." },
       { texto: "¿Qué formatos? Word, Excel, PowerPoint, PDF, CSV e imágenes. Los pantallazos funcionan muy bien. Lo que no va a leer: archivos muy pesados o muy específicos, como un AutoCAD." },
       { texto: "¿Y si vuelvo a un chat antiguo? Se acuerda de toda la conversación, pero los documentos adjuntos se borran después de un tiempo —cerca de un mes—. Si te dice que no tiene acceso a la planilla, súbela de nuevo." },
       { texto: "¿El chat ya va muy largo y se pone torpe? Después de unas 40 idas y vueltas, pídele: «hazme un resumen denso de este chat, con las decisiones que tomamos, para continuar en otro». Lo copias, abres un chat nuevo y lo pegas. Borrón y cuenta nueva, sin perder nada." }
@@ -180,7 +201,10 @@ const AJUSTES = {
     nuevo: true, id: "razonamientos-copilot",
     nombre: "Razonamientos en Copilot", habilidad: "Razonamientos", emoji: "⚡",
     descripcion: "Tú decides cuánto quieres que piense antes de contestar. Es un clic, casi nadie lo toca, y cambia la calidad de la respuesta.",
-    portada: IMG + "razonamientos.png",
+    lamina: { titulo: "¿Cuánto quieres que piense?", sub: "Menú de arriba del chat, donde dice «Automático»", cards: [
+      { tag: "Segundos", h: "Respuesta rápida", p: "Si se equivoca, no pasa nada.", items: ["Corregir un correo", "Traducir un párrafo"] },
+      { tono: "oscuro", tag: "Minutos", h: "Razonamiento profundo", p: "Si se equivoca, hay consecuencias.", items: ["Revisar un contrato", "Desviación de presupuesto"] },
+      { tag: "Por defecto", h: "Automático", p: "La herramienta decide por ti.", items: ["Bien para el día a día", "En lo importante, elige tú"] } ] },
     pasos: [
       { texto: "Al principio, ChatGPT ocupaba el mismo esfuerzo para un problema de física que para una receta de huevos a la copa. Después apareció la opción de elegir: una respuesta rápida, o una más pensada. Hoy casi todas las herramientas funcionan así." },
       { texto: "En Copilot está arriba del chat, donde dice «Automático». Haz clic ahí y te aparecen las tres alternativas." },
@@ -252,13 +276,15 @@ const AJUSTES = {
     nuevo: true, id: "copilot-premium",
     nombre: "Copilot Premium: qué cambia", habilidad: "Premium", emoji: "💎",
     descripcion: "El mismo Copilot, con más motor: qué se desbloquea, cómo saber si lo tienes y para quién vale la pena.",
-    portada: IMG + "premium.png",
+    lamina: { titulo: "Copilot Basic y Copilot Premium", sub: "El mismo Copilot, con más motor", cards: [
+      { tag: "Incluido con tu correo", h: "Basic", p: "Para partir hoy mismo.", items: ["Motor GPT", "Chat en la web y el celular", "Memoria y dictado"] },
+      { tono: "oscuro", tag: "Cerca de 20 lucas al mes", h: "Premium", p: "Para quien vive en Office.", items: ["GPT y también Claude", "Dentro de Word, Excel y PowerPoint", "Agentes Investigador y Analista"] } ] },
     pasos: [
       { texto: "¿Cómo sabes si lo tienes activado? Entra a copilot.microsoft.com con tu correo de la empresa y mira abajo a la izquierda, junto a tu nombre: ahí dice qué plan tienes. Si dice Premium, no hay nada que instalar." },
       { texto: "Si te acaban de asignar la licencia y no ves cambios, cierra sesión y vuelve a entrar. En las aplicaciones de escritorio puede que tengas que actualizar Office para que aparezca el botón de Copilot." },
       { titulo: "Qué se desbloquea", texto: "Elegir el modelo: además de GPT, aparece Claude. Lo vemos en los dos bloques que siguen." },
       { texto: "Copilot dentro de tus herramientas: el botón en Word, Excel, PowerPoint, Outlook y Teams, trabajando sobre el archivo que tienes abierto." },
-      { texto: "Una búsqueda más confiable en tus correos y documentos, y más archivos por vez: hasta diez, contra los tres del básico." },
+      { texto: "Una búsqueda más confiable en tus correos y documentos, y más archivos por vez que en el básico." },
       { texto: "Dos agentes de fábrica, el Investigador y el Analista, que vemos en la sesión 4. Y la conversación por voz también en el computador." },
       { titulo: "¿Para quién vale la pena?", texto: "Cuesta alrededor de 20 lucas al mes por persona. La cuenta es simple: si te ahorra una hora al mes, ya se pagó. Tiene más sentido partir por quienes viven en Excel, Word y reuniones que repartirlo parejo." },
       { texto: "¿Sigues en Basic? Haz esta sesión igual. Casi todos los ejercicios se pueden hacer desde el chat, adjuntando el archivo." }
@@ -273,7 +299,9 @@ const AJUSTES = {
     nuevo: true, id: "razonamientos-premium",
     nombre: "Razonamientos en Copilot Premium", habilidad: "Elegir modelo", emoji: "🎛️",
     descripcion: "En Premium ya no eliges solo cuánto piensa: también eliges quién piensa. Dos decisiones, menos de cinco segundos.",
-    portada: IMG + "modelos.png",
+    lamina: { titulo: "Dos decisiones, cinco segundos", sub: "Punto de partida: si dudas, pregúntales lo mismo a los dos", cards: [
+      { tag: "Modelo", h: "GPT", p: "Para lo visual.", items: ["Presentaciones en PowerPoint", "Generar imágenes"] },
+      { tono: "oscuro", tag: "Modelo", h: "Claude", p: "Para analizar y razonar.", items: ["Planillas de Excel", "Contratos y documentos largos"] } ] },
     pasos: [
       { texto: "En la sesión 2 vimos la primera decisión: respuesta rápida o razonamiento profundo. En Premium, en ese mismo menú de arriba, se suma la segunda: qué modelo quieres que conteste." },
       { titulo: "Decisión 1: cuánto piensa", texto: "La regla no cambia. Si se equivoca y no pasa nada, rápido. Si hay plata, plazos o firmas de por medio, profundo." },
@@ -292,10 +320,13 @@ const AJUSTES = {
     nuevo: true, id: "claude-en-copilot",
     nombre: "Claude dentro de Copilot", habilidad: "Claude", emoji: "✳️",
     descripcion: "No necesitas otra cuenta: con Premium, Claude ya está adentro de Copilot. Cuándo elegirlo y cómo sacarle provecho.",
-    portada: "/bloques/copilot-tour/portada.webp",
+    lamina: { titulo: "¿Cuándo llamar a Claude?", sub: "Tres trabajos donde se nota la diferencia", cards: [
+      { tag: "Planillas", h: "«¿Dónde nos pasamos?»", p: "Presupuesto contra gasto real, con explicación." },
+      { tono: "oscuro", tag: "Documentos largos", h: "«¿Qué multas hay?»", p: "Bases y contratos, con la página de cada cita." },
+      { tag: "Decisiones", h: "«Critícame esto»", p: "Un segundo par de ojos que no te da la razón porque sí." } ] },
     pasos: [
       { texto: "Claude es el modelo de Anthropic. Copilot no es un modelo sino un entorno que arrienda motores, y por eso puede ofrecerte GPT y Claude en el mismo lugar." },
-      { titulo: "Cómo elegirlo", texto: "En el menú de arriba del chat, donde dice «Automático», selecciona Claude. Si no aparece, lo más probable es que estés en el plan básico: ahí solo está GPT, que tampoco está nada de mal." },
+      { titulo: "Cómo elegirlo", texto: "En el menú de arriba del chat, donde dice «Automático», selecciona Claude. Si no aparece, lo más probable es que estés en el plan básico, donde está GPT, que tampoco está nada de mal. Si tienes Premium y aun así no sale, pregúntale al administrador de Microsoft de la empresa: tiene que estar habilitado." },
       { texto: "El sello verde de protección de datos es de Copilot, así que aplica igual cuando eliges Claude: tu información no se usa para entrenar los modelos." },
       { titulo: "Dónde rinde más", texto: "Planillas: explicar qué hace una fórmula, encontrar inconsistencias, comparar presupuesto contra gasto real." },
       { texto: "Documentos largos: bases de licitación, contratos, informes técnicos. Pídele que cite la sección exacta de donde sacó cada cosa, para que puedas ir a comprobarlo." },
@@ -328,7 +359,10 @@ const AJUSTES = {
     portada: IMG + "excel.jpg",
     descripcion: "Pregúntale a la planilla en español: fórmulas, gráficos, desviaciones y errores, sin acordarte de la sintaxis.",
     pasos: [
-      { texto: "Antes de abrir Copilot, ordena la planilla: es la mitad del resultado. Un solo encabezado por columna, sin celdas combinadas, sin imágenes entre medio, y los datos con formato de tabla (Insertar → Tabla)." },
+      { texto: "Antes de abrir Copilot, ordena la planilla: es la mitad del resultado. Un solo encabezado por columna, sin celdas combinadas, sin imágenes entre medio, y los datos con formato de tabla (Insertar → Tabla).",
+        lamina: { cards: [
+          { tono: "rojo", tag: "Así se enreda", h: "Planilla «bonita»", items: ["Títulos en celdas combinadas", "Dos filas de encabezado", "Logo y subtotales entre medio"] },
+          { tono: "verde", tag: "Así te entiende", h: "Planilla ordenada", items: ["Un encabezado por columna", "Una fila por registro", "Formato de tabla"] } ] } },
       { texto: "Guarda el archivo en OneDrive, ábrelo desde ahí y haz clic en Copilot, arriba a la derecha." },
       { titulo: "Pregúntale como a un analista", texto: "«¿En qué partidas nos pasamos del presupuesto?», «agrega una columna con el porcentaje de avance», «hazme un gráfico del gasto por mes»." },
       { texto: "Pídele que te explique la fórmula que escribió. Así la puedes revisar, y de pasada aprendes." },
@@ -350,7 +384,10 @@ const AJUSTES = {
       { texto: "Desde un documento: adjunta un Word o un informe y pídele la presentación a partir de ese archivo. Lejos el mejor camino, porque el contenido ya es tuyo." },
       { titulo: "Define tú la forma", texto: "Dile cuántas láminas, cuánto texto por lámina, si quieres gráficos y para quién es. Si no lo dices, lo decide ella." },
       { texto: "¿Quieres el formato de la empresa? Parte desde la plantilla corporativa ya abierta, en vez de una presentación en blanco." },
-      { texto: "Después itera lámina por lámina: «esta tiene mucho texto, déjala en tres ideas», «cambia el título por la conclusión»." }
+      { texto: "Después itera lámina por lámina: «esta tiene mucho texto, déjala en tres ideas», «cambia el título por la conclusión».",
+        lamina: { cards: [
+          { tono: "rojo", tag: "Título que no dice nada", h: "Avance de obra", p: "Hay que explicarlo en voz alta." },
+          { tono: "verde", tag: "Título que ya es la conclusión", h: "Vamos 3 semanas atrasados por hormigón", p: "Se entiende sin nadie al lado." } ] } }
     ],
     pro_tip: "Pídele que el título de cada lámina sea la conclusión y no el tema. «Avance de obra» no dice nada; «Vamos 3 semanas atrasados por hormigón» se entiende sin explicarla.",
     desafio: {
@@ -374,6 +411,7 @@ const AJUSTES = {
     }
   },
   "intro-agentes-copilot": {
+    imgs: { "cover-investigador.jpg": null },   // ya sale como portada
     sello: "Requiere Copilot Premium",
     extra: [
       { texto: "El Investigador se toma varios minutos, porque de verdad está recorriendo fuentes. No te quedes mirando: abre otra pestaña de Copilot y sigue trabajando en otra cosa mientras termina." }
@@ -384,6 +422,11 @@ const AJUSTES = {
     }
   },
   "html-con-copilot": {
+    nombre: "Dashboards en HTML",
+    lamina: { titulo: "¿Hasta qué nivel necesitas subir?", sub: "Sube un escalón solo cuando el anterior te quede chico", cards: [
+      { tag: "Niveles 1 y 2", h: "Para ti", p: "Lo abres en tu computador y le cargas el Excel." },
+      { tono: "oscuro", tag: "Nivel 3", h: "Para mandarlo", p: "Todo en un solo archivo. El que más vas a usar." },
+      { tag: "Niveles 4 y 5", h: "Para publicarlo", p: "Un link para el equipo, incluso con datos en vivo." } ] },
     pro_tip: "Cuando le pidas el dashboard, dile primero qué decisión quieres tomar mirándolo. «Un dashboard de obras» da algo genérico; «un dashboard para decidir qué obra visitar esta semana» te define solo qué gráficos tienen que estar.",
     desafio: {
       enunciado: "Crea tu primer dashboard: adjunta un Excel de obra y pide un HTML de nivel 3, con los datos incrustados. Descárgalo, ábrelo en el navegador y mándaselo a alguien.",
@@ -392,6 +435,9 @@ const AJUSTES = {
   },
   "artefactos-copilot": {
     imgs: { "04-descargar.webp": IMG + "descargar.webp" },
+    parche: [
+      ["Para crear una:", { texto: "En Copilot, una de las formas de hacerlo son las Páginas: cuando te entrega algo que vale la pena conservar —un plan, un análisis, una minuta—, lo mandas a una Página. Desde ahí lo editas tú a mano, o le sigues pidiendo cambios a Copilot sobre el mismo documento." }]
+    ],
     extra: [
       { titulo: "Una idea para terreno", texto: "Una lista de chequeo para visitas a obra: abre en el celular, marcas cada punto, escribes observaciones y al final te arma el resumen. Es un artefacto que se pide en un solo prompt." }
     ],
@@ -405,11 +451,15 @@ const AJUSTES = {
     descripcion: "Un lugar por obra o por tema: cargas las fuentes una sola vez y Copilot responde solo con eso, citando de dónde lo sacó.",
     portada: "cover.png",
     pasos: [
-      { texto: "¿Te acuerdas de la pregunta del taller, si en Copilot se podían hacer proyectos como en Claude? Esta es la respuesta: se llaman Cuadernos y están también en el plan básico." },
+      { texto: "¿Te acuerdas de la pregunta del taller, si en Copilot se podían hacer proyectos como en Claude? Esta es la respuesta: se llaman Cuadernos. En el plan básico vienen en una versión más limitada." },
       { titulo: "Cómo crearlo", texto: "Entra a Cuadernos (o Notebooks) desde el menú de Copilot, como en la imagen, y crea uno nuevo. Ponle el nombre de la obra o del tema." },
-      { texto: "Agrega las referencias: archivos, notas o carpetas completas de OneDrive. No tienes que volver a adjuntarlas en cada conversación." },
+      { texto: "Agrega las fuentes una sola vez. Con Premium puedes apuntar a archivos de OneDrive y SharePoint; en el plan básico, sube los documentos en PDF." },
       { titulo: "Cómo usarlo", texto: "Pregúntale: «¿qué dicen las bases sobre las multas por atraso?». Responde basándose en esas fuentes y te indica de dónde salió, para que lo compruebes." },
-      { texto: "¿Chat, cuaderno o agente? Chat para algo puntual. Cuaderno para consultar muchas veces los mismos documentos. Agente para repetir siempre el mismo procedimiento." }
+      { texto: "¿Chat, cuaderno o agente? Chat para algo puntual. Cuaderno para consultar muchas veces los mismos documentos. Agente para repetir siempre el mismo procedimiento.",
+        lamina: { cards: [
+          { tag: "Una vez", h: "Chat", p: "«Corrígeme este correo»." },
+          { tono: "oscuro", tag: "Muchas preguntas", h: "Cuaderno", p: "«¿Qué dicen las bases de esta obra?»." },
+          { tag: "Mismo procedimiento", h: "Agente", p: "«Revisa este contrato como siempre»." } ] } }
     ],
     pro_tip: "Un cuaderno, un tema. Si mezclas tres obras en uno, vuelves al problema del chat desordenado. Mientras más acotadas las fuentes, más precisas las respuestas.",
     desafio: {
@@ -419,7 +469,72 @@ const AJUSTES = {
   }
 };
 
-// Una habilidad por concepto: marcar el check la desbloquea.
+/* ---------------- Habilidades ----------------
+   El nombre dice lo que la persona ahora sabe HACER, no el tema que leyó.
+   `logro` es la frase que aparece al desbloquearla. */
+const HABILIDADES = {
+  "ia-panorama":              ["Entender la IA",        "explicar qué es un LLM y por qué esto va en serio"],
+  "ia-tres-verdades":         ["Uso responsable",       "usar la IA como complemento, no como reemplazo"],
+  "prompt-tres-reglas":       ["Crear buenos prompts",  "pedir con contexto, estructura e iteración"],
+  "ia-mundo-real":            ["Cuidar los datos",      "decidir qué puedes subir y qué conviene anonimizar"],
+  "copilot-intro-activacion": ["Configurar Copilot",    "entrar, reconocer tu plan y usar el modo Work"],
+  "copilot-tour":             ["Manejar el chat",       "ordenar tus conversaciones y adjuntar documentos"],
+  "razonamientos-copilot":    ["Elegir cuánto piensa",  "decidir entre respuesta rápida y profunda"],
+  "copilot-teams":            ["Minutas en Teams",      "convertir una reunión en acuerdos por escrito"],
+  "copilot-sharepoint":       ["Encontrar documentos",  "buscar, resumir y comparar archivos conversando"],
+  "memoria-copilot":          ["Enseñarle quién eres",  "lograr que Copilot recuerde tu contexto"],
+  "copilot-voz":              ["Dictar con contexto",   "dar mucha más información en menos tiempo"],
+  "copilot-premium":          ["Aprovechar Premium",    "saber qué suma Premium y para quién se justifica"],
+  "razonamientos-premium":    ["Elegir el modelo",      "escoger entre GPT y Claude según la tarea"],
+  "claude-en-copilot":        ["Analizar con Claude",   "sacarle conclusiones con citas a documentos largos"],
+  "copilot-word":             ["Redactar en Word",      "pasar de notas sueltas a un informe listo"],
+  "copilot-excel":            ["Auditar planillas",     "encontrar errores y desviaciones conversando"],
+  "copilot-powerpoint":       ["Presentar conclusiones","transformar un documento en una presentación"],
+  "agentes-basicos":          ["Crear agentes",         "delegar un procedimiento que repites siempre"],
+  "intro-agentes-copilot":    ["Investigar y analizar", "elegir entre el Investigador y el Analista"],
+  "html-con-copilot":         ["Armar dashboards",      "convertir un Excel en un panel que se comparte"],
+  "artefactos-copilot":       ["Crear herramientas",    "pedir entregables que tu equipo puede usar"],
+  "cuadernos-copilot":        ["Organizar proyectos",   "reunir las fuentes de una obra en un solo lugar"]
+};
+const logroDe = id => (HABILIDADES[id] || [])[1] || '';
+
+/* ---------------- ¿Verdadero o falso? ----------------
+   Una pausa corta al final de cada concepto. No bloquea el avance ni se
+   guarda en la base: es para jugar y fijar la idea. [afirmación, respuesta, por qué] */
+const CHEQUEOS = {
+  "ia-panorama":              ["ChatGPT se demoró años en llegar a su primer millón de usuarios.", false, "Le tomó 5 días. Netflix demoró 3,5 años."],
+  "ia-tres-verdades":         ["Si no puedes explicar con tus palabras lo que entregaste, usaste la IA como reemplazo.", true, "Esa es la prueba. Complemento es cuando el criterio sigue siendo tuyo."],
+  "prompt-tres-reglas":       ["Un buen prompt siempre es corto y directo al grano.", false, "Al revés: quedarse corto en contexto es el error número uno."],
+  "ia-mundo-real":            ["Si tu jefe te manda un audio urgente pidiendo plata, basta con reconocer su voz.", false, "Las voces se clonan. Haz una pregunta que solo esa persona sepa responder."],
+  "copilot-intro-activacion": ["Para preguntar por un documento de la empresa conviene el modo Work.", true, "En modo Web, Copilot no sabe nada de ti ni de tus archivos."],
+  "copilot-tour":             ["Conviene ir eliminando los chats antiguos para que Copilot funcione mejor.", false, "No hace falta. Lo que sí ayuda es abrir un chat nuevo para cada tema."],
+  "razonamientos-copilot":    ["Para corregir una falta de ortografía necesitas razonamiento profundo.", false, "Si se equivoca y no pasa nada, usa el rápido. Guarda el profundo para lo que tiene consecuencias."],
+  "copilot-teams":            ["Sin transcripción, Copilot no puede armar la minuta de la reunión.", true, "Es su materia prima. Actívala al partir y avísale al resto."],
+  "copilot-sharepoint":       ["Copilot te puede mostrar carpetas a las que no tienes permiso.", false, "Ve lo mismo que ves tú: respeta los permisos de SharePoint."],
+  "memoria-copilot":          ["Si Copilot te dice «lo recordaré», seguro que quedó guardado.", false, "Confía en el aviso de memoria actualizada, no en la promesa."],
+  "copilot-voz":              ["Después de dictar conviene revisar el texto antes de enviarlo.", true, "Siempre se escapa alguna palabra, sobre todo en nombres propios como CVital."],
+  "copilot-premium":          ["Con Premium ya no hace falta verificar los datos.", false, "Tiene más motor, pero la responsabilidad sigue siendo tuya."],
+  "razonamientos-premium":    ["Si GPT y Claude se contradicen, justo ahí tienes que verificar tú.", true, "Son dos asesores: la contradicción te muestra dónde mirar."],
+  "claude-en-copilot":        ["Para usar Claude dentro de Copilot tienes que contratar otra cuenta.", false, "Con Premium ya viene adentro: lo eliges en el menú del chat."],
+  "copilot-word":             ["Para un contrato importante, es más seguro partir en «Solo chat».", true, "Así revisas cada cambio antes de que entre al documento."],
+  "copilot-excel":            ["Las celdas combinadas ayudan a Copilot a entender la planilla.", false, "Lo enredan. Un encabezado por columna y formato de tabla."],
+  "copilot-powerpoint":       ["Partir desde un documento tuyo da mejores láminas que partir de cero.", true, "El contenido ya es tuyo: Copilot solo lo transforma."],
+  "agentes-basicos":          ["Un agente queda terminado el día que lo creas.", false, "Se prueba con casos reales y se va ajustando con el uso."],
+  "intro-agentes-copilot":    ["Para buscar en muchos correos, reuniones y documentos a la vez, conviene el Analista.", false, "Ese es el Investigador. El Analista cruza datos que tú ya tienes."],
+  "html-con-copilot":         ["Un dashboard de nivel 3 se puede mandar por correo en un solo archivo.", true, "Los datos viajan adentro y se abre en cualquier navegador."],
+  "artefactos-copilot":       ["Conviene descargar el artefacto antes de juzgar cómo quedó.", true, "La vista previa en SharePoint suele salir incompleta."],
+  "cuadernos-copilot":        ["Mientras más obras metas en un mismo cuaderno, mejores respuestas.", false, "Un cuaderno, un tema. Fuentes acotadas, respuestas precisas."]
+};
+
+// Qué concepto conviene repasar si se falla cada pregunta del quiz
+const REPASO = {
+  1: ["ia-tres-verdades", "prompt-tres-reglas", "prompt-tres-reglas", "prompt-tres-reglas", "ia-mundo-real"],
+  2: ["copilot-intro-activacion", "copilot-tour", "razonamientos-copilot", "memoria-copilot", "copilot-voz"],
+  3: ["copilot-premium", "razonamientos-premium", "copilot-excel", "copilot-powerpoint", "copilot-word"],
+  4: ["agentes-basicos", "agentes-basicos", "intro-agentes-copilot", "html-con-copilot", "cuadernos-copilot"]
+};
+
+// Una habilidad por concepto: recorrerlo la desbloquea.
 // Una rampa por sesión, con al menos tantos colores como conceptos tenga.
 const COLORES = {
   "1": ["#233746", "#34505F", "#4F6D7A", "#6F8B96"],
@@ -585,9 +700,16 @@ async function resyncAll(){
 // Aplica sobre el bloque compartido lo que cambia solo para CVital
 function ajustar(b, aj){
   if (!aj) return b;
-  const { imgs, extra, ...directo } = aj;
+  const { imgs, extra, parche, ...directo } = aj;
   const out = Object.assign({}, b, directo);
-  if (imgs) out.pasos = out.pasos.map(p => (p && p.img && imgs[p.img]) ? Object.assign({}, p, { img: imgs[p.img] }) : p);
+  // null quita la imagen; una ruta la cambia por otra
+  if (imgs) out.pasos = out.pasos.map(p => (p && p.img && p.img in imgs) ? Object.assign({}, p, { img: imgs[p.img] }) : p);
+  // Corrige un paso ubicándolo por cómo parte su texto, no por su posición
+  if (parche) out.pasos = out.pasos.map(p => {
+    const t = (typeof p === 'string') ? p : p.texto;
+    const c = parche.find(([ini]) => t.startsWith(ini));
+    return c ? Object.assign({}, typeof p === 'string' ? { texto: p } : p, c[1]) : p;
+  });
   if (extra) out.pasos = out.pasos.concat(extra);
   return out;
 }
@@ -607,6 +729,7 @@ async function cargarBloques(ids){
       if (r.ok) BLOQUES[id] = ajustar(await r.json(), aj);
     } catch (e) { /* la pantalla muestra un aviso en vez de romperse */ }
   }));
+  lista.forEach(id => { if (BLOQUES[id] && HABILIDADES[id]) BLOQUES[id].habilidad = HABILIDADES[id][0]; });
 }
 
 // Ejercicios hands-on del taller: salen del campo `desafio` de cada bloque,
@@ -683,6 +806,44 @@ function injectShell(){
   document.getElementById('sk-close').onclick = () => closeSkills();
   document.getElementById('sk-overlay').onclick = e => closeSkills(e);
   document.getElementById('gate').addEventListener('keydown', e => { if (e.key === 'Enter') submitGate(); });
+}
+
+/* Prompts: el cargo ya lo sabemos por el registro, así que va puesto. Lo que
+   queda entre corchetes se destaca para que se vea qué hay que completar. */
+const promptDe   = p => (user && user.cargo) ? p.replaceAll('[CARGO]', user.cargo) : p;
+const promptHTML = p => esc(promptDe(p)).replace(/\[[^\]]+\]/g, m => `<mark>${m}</mark>`);
+
+const sinMovimiento = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Papel picado liviano, sin librerías. Se limpia solo.
+function confeti(){
+  if (sinMovimiento()) return;
+  const caja = document.createElement('div');
+  caja.className = 'confeti'; caja.setAttribute('aria-hidden', 'true');
+  const col = ['#35BFAE', '#0C7D70', '#FCD34D', '#F59E0B', '#5B9BD5', '#ffffff'];
+  for (let i = 0; i < 70; i++){
+    const p = document.createElement('i'), r = Math.random;
+    p.style.cssText = `left:${r() * 100}%;background:${col[i % col.length]};--x:${(r() - .5) * 220}px;--g:${360 + r() * 720}deg;animation-duration:${2 + r() * 1.6}s;animation-delay:${r() * .5}s`;
+    caja.appendChild(p);
+  }
+  document.body.appendChild(caja);
+  setTimeout(() => caja.remove(), 4300);
+}
+
+// Tarjeta de habilidad nueva: medalla, nombre y qué sabes hacer ahora
+function celebrarHabilidad(id){
+  const b = BLOQUES[id], sk = SKILLS.find(s => s.id === id);
+  if (!b || !sk) return;
+  document.querySelectorAll('.logro').forEach(e => e.remove());
+  const el = document.createElement('button');
+  el.className = 'logro'; el.type = 'button'; el.setAttribute('aria-live', 'polite');
+  el.innerHTML = `<span class="logro-m" style="--sk-c:${sk.color}">${b.emoji}</span>
+    <span class="logro-t"><small>Habilidad desbloqueada · ${skillsOk()} de ${SKILLS.length}</small><b>${esc(b.habilidad)}</b><span>Ahora sabes ${esc(logroDe(id))}.</span></span>`;
+  el.onclick = () => { el.remove(); openSkills(); };
+  // Espera a que termine de entrar la pantalla nueva
+  setTimeout(() => { document.querySelectorAll('.logro').forEach(e => e.remove()); document.body.appendChild(el); }, 420);
+  setTimeout(() => el.classList.add('fuera'), 4400);
+  setTimeout(() => el.remove(), 4800);
 }
 
 function toast(msg){
@@ -843,9 +1004,9 @@ function renderSkills(animar){
           const b = BLOQUES[sk.id];
           const on = !!st[`c-${sk.id}`];
           const pop = (animar === sk.id && on) ? ' pop' : '';
-          // La medalla lleva el nombre corto; el largo queda en el tooltip
+          // La medalla lleva el nombre corto; lo que sabes hacer queda en el tooltip
           const nombre = b ? (b.habilidad || b.nombre) : sk.id;
-          return `<div class="sk ${on ? 'on' : 'off'}${pop}" style="${on ? `--sk-c:${sk.color};` : ''}" title="${esc(b ? b.nombre : sk.id)}">
+          return `<div class="sk ${on ? 'on' : 'off'}${pop}" style="${on ? `--sk-c:${sk.color};` : ''}" title="${esc(logroDe(sk.id))}">
             <span class="sk-medalla">
               <span class="sk-icon">${on ? (b ? b.emoji : '★') : '🔒'}</span>
             </span>

@@ -162,10 +162,9 @@ nav .logo img { height: 36px; object-fit: contain; display: block; }
 .sk.off .sk-icon { font-size: 17px; opacity: .34; filter: grayscale(1); }
 /* El nombre de la habilidad se lee como un logro: corto, en versales y firme */
 .sk-name {
-  font-size: 9.5px; font-weight: 800; line-height: 1.3;
-  text-transform: uppercase; letter-spacing: .07em;
+  font-size: 11.5px; font-weight: 700; line-height: 1.3;
 }
-.sk.on .sk-name { color: #F7E3D0; }
+.sk.on .sk-name { color: #D6F0EB; }
 .sk.off .sk-name { color: rgba(233,234,238,.3); }
 
 @keyframes skPop {
@@ -221,6 +220,39 @@ nav .logo img { height: 36px; object-fit: contain; display: block; }
 .gate-note { font-size: 10.5px; color: #9ca3af; line-height: 1.5; margin-top: 13px; text-align: center; }
 .gate-err { font-size: 11.5px; color: #B91C1C; margin-top: 8px; display: none; }
 .gate-err.show { display: block; }
+
+/* ---------- Habilidad nueva y papel picado ---------- */
+.logro {
+  position: fixed; right: 24px; bottom: 24px; z-index: 700; width: 370px; max-width: calc(100vw - 32px);
+  display: flex; gap: 14px; align-items: center; text-align: left; cursor: pointer; font-family: inherit;
+  padding: 14px 18px 14px 14px; border-radius: 20px; border: 1px solid rgba(255,255,255,.14);
+  background: linear-gradient(140deg, #12322f, #12161D 70%); color: #F4F5F7;
+  box-shadow: 0 24px 60px -18px rgba(8,20,24,.7); animation: logroIn .55s cubic-bezier(.2,1,.3,1.1) both;
+}
+.logro.fuera { animation: logroOut .35s ease forwards; }
+.logro-m {
+  flex-shrink: 0; width: 58px; height: 58px; border-radius: 18px; font-size: 27px;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(150deg, var(--sk-c), rgba(255,255,255,.14)); border: 1px solid rgba(255,255,255,.25);
+  animation: skPop .6s .15s cubic-bezier(.2,1.1,.3,1.2) both;
+}
+.logro-t { min-width: 0; display: block; }
+.logro-t small { display: block; font-size: 11px; font-weight: 600; color: #7FDDD0; }
+.logro-t b { display: block; font-size: 16px; line-height: 1.25; margin: 1px 0 3px; }
+.logro-t span { display: block; font-size: 12.5px; line-height: 1.45; color: rgba(233,234,238,.72); }
+@keyframes logroIn { from { transform: translateY(40px) scale(.94); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes logroOut { to { transform: translateY(20px); opacity: 0 } }
+@media(max-width:560px){ .logro { right: 16px; bottom: 16px; } }
+
+.confeti { position: fixed; inset: 0; z-index: 850; pointer-events: none; overflow: hidden; }
+.confeti i { position: absolute; top: -16px; width: 9px; height: 14px; border-radius: 2px; animation: caer linear both; }
+@keyframes caer { to { transform: translate(var(--x), 106vh) rotate(var(--g)); opacity: .5 } }
+
+:focus-visible { outline: 3px solid var(--acc-light); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
+}
 
 /* ---------- Pie ---------- */
 footer { text-align: center; padding: 28px 20px 36px; font-size: 11px; color: #9c968a; }

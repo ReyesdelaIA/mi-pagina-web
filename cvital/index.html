@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/cvital/portal.css" />
+  <link rel="stylesheet" href="/cvital/portal.css?v=202612292" />
   <style>
     /* ==================================================================
        Hub del Programa Copilot · CVital · interfaz oscura
@@ -231,7 +231,7 @@
       color:rgba(233,234,238,.48); text-wrap:pretty;
       display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
     .ses.activa .ses-res, .ses.done .ses-res { color:rgba(233,234,238,.62); }
-    .medidores { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:11px; }
+    .medidores { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:11px; }
     .med-bar { height:3px; border-radius:99px; background:rgba(255,255,255,.08); margin-bottom:9px; overflow:hidden; }
     .ses.activa .med-bar, .ses.done .med-bar { background:rgba(255,255,255,.10); }
     .med-bar i { display:block; height:100%; border-radius:99px;
@@ -359,7 +359,7 @@
         <h1>Copilot en <span>CVital</span></h1>
         <p class="hero-sub">Cuatro sesiones para dominar Microsoft Copilot: de los fundamentos de la IA a tener agentes trabajando por ti en CVital. Avanza a tu ritmo: cada paso queda guardado.</p>
         <div class="hero-acc">
-          <button class="ghost" id="btn-hab">Centro de habilidades</button>
+          <button class="ghost" id="btn-hab">🧠 Ver mis habilidades</button>
         </div>
       </div>
 
@@ -407,7 +407,7 @@
         <div class="sigue-t" id="sigue-t">—</div>
         <div class="sigue-h" id="sigue-h">—</div>
       </div>
-      <a class="sigue-btn" id="sigue-btn" href="#sesiones">Ir al paso →</a>
+      <a class="sigue-btn" id="sigue-btn" href="#sesiones">Seguir aquí →</a>
     </section>
 
     <footer class="pie">
@@ -416,7 +416,7 @@
   </main>
 </div>
 
-<script src="/cvital/portal.js?v=202612291"></script>
+<script src="/cvital/portal.js?v=202612292"></script>
 <script>
   /* Los niveles salen del label del taller ("Sesión 1 · Introductorio") */
   const nivelDe = t => (t.label.split('·')[1] || '').trim() || '—';
@@ -455,13 +455,13 @@
       }
       if (!st[`${t.n}-quiz`]){
         return { t, titulo: `Quiz de la sesión ${t.n} · ${t.title}`,
-                 hint: `${t.quiz.length} preguntas · te toma 3 minutos y desbloquea el desafío.` };
+                 hint: `${t.quiz.length} preguntas · te toma 3 minutos.` };
       }
       const ej = ejerciciosDe(t.n);
       const faltan = ej.length - ejerciciosOk(t.n);
       if (faltan > 0){
         return { t, titulo: `Ejercicios hands-on · sesión ${t.n}`,
-                 hint: `Te quedan ${faltan} de ${ej.length} por marcar.` };
+                 hint: `Te ${faltan === 1 ? 'queda' : 'quedan'} ${faltan} de ${ej.length} por marcar.` };
       }
       if (!st[`${t.n}-des`]){
         const d = t.desafio;
@@ -472,7 +472,7 @@
     const proxima = TALLERES.find(t => t.proximamente);
     if (proxima) return { t: null, titulo: 'Vas al día con lo que está abierto',
                           hint: `La ${proxima.label.split('·')[0].trim()} se abre más adelante.` };
-    return { t: null, titulo: '¡Programa completo!', hint: 'Dominaste las cuatro sesiones.' };
+    return { t: null, titulo: '¡Programa completo!', hint: 'Dominaste las cuatro sesiones. Vuelve cuando quieras a repasar o a copiar un prompt.' };
   }
 
   function render(){
@@ -532,6 +532,7 @@
         <div class="medidores">
           ${med(`Conceptos ${c}/${total}`, c, total)}
           ${med('Quiz', quiz, 1)}
+          ${med(`Ejercicios ${ejerciciosOk(t.n)}/${ejerciciosDe(t.n).length}`, ejerciciosOk(t.n), ejerciciosDe(t.n).length)}
           ${med('Desafío', des, 1)}
         </div>
         ${pie}
