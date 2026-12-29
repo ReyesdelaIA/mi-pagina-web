@@ -128,6 +128,7 @@ const TALLERES = [
      `imgs` cambia una captura por otra; `extra` agrega pasos al final.
    · `nuevo: true`: el bloque existe solo acá y no se pide a /bloques. */
 const IMG = '/cvital/img/';
+const S3 = IMG + "s3/";
 const AJUSTES = {
 
   /* ---------- Sesión 1 ---------- */
@@ -200,6 +201,7 @@ const AJUSTES = {
   "razonamientos-copilot": {
     nuevo: true, id: "razonamientos-copilot",
     nombre: "Razonamientos en Copilot", habilidad: "Razonamientos", emoji: "⚡",
+    banner: S3 + "rapido-profundo.webp",
     descripcion: "Tú decides cuánto quieres que piense antes de contestar. Es un clic, casi nadie lo toca, y cambia la calidad de la respuesta.",
     lamina: { titulo: "¿Cuánto quieres que piense?", sub: "Menú de arriba del chat, donde dice «Automático»", cards: [
       { tag: "Segundos", h: "Respuesta rápida", p: "Si se equivoca, no pasa nada.", items: ["Corregir un correo", "Traducir un párrafo"] },
@@ -271,23 +273,25 @@ const AJUSTES = {
     }
   },
 
-  /* ---------- Sesión 3 ---------- */
+  /* ---------- Sesión 3 ----------
+     Poco texto y harta captura: cada paso es una frase con su pantallazo marcado.
+     Las capturas salen de los Canva de Copilot; las `obra-*` son ejemplos con
+     datos inventados. */
   "copilot-premium": {
     nuevo: true, id: "copilot-premium",
     nombre: "Copilot Premium: qué cambia", habilidad: "Premium", emoji: "💎",
-    descripcion: "El mismo Copilot, con más motor: qué se desbloquea, cómo saber si lo tienes y para quién vale la pena.",
-    lamina: { titulo: "Copilot Basic y Copilot Premium", sub: "El mismo Copilot, con más motor", cards: [
-      { tag: "Incluido con tu correo", h: "Basic", p: "Para partir hoy mismo.", items: ["Motor GPT", "Chat en la web y el celular", "Memoria y dictado"] },
-      { tono: "oscuro", tag: "Cerca de 20 lucas al mes", h: "Premium", p: "Para quien vive en Office.", items: ["GPT y también Claude", "Dentro de Word, Excel y PowerPoint", "Agentes Investigador y Analista"] } ] },
+    portada: S3 + "office.webp",
+    descripcion: "Copilot deja de ser solo un chat y se mete dentro de tu Office.",
     pasos: [
-      { texto: "¿Cómo sabes si lo tienes activado? Entra a copilot.microsoft.com con tu correo de la empresa y mira abajo a la izquierda, junto a tu nombre: ahí dice qué plan tienes. Si dice Premium, no hay nada que instalar." },
-      { texto: "Si te acaban de asignar la licencia y no ves cambios, cierra sesión y vuelve a entrar. En las aplicaciones de escritorio puede que tengas que actualizar Office para que aparezca el botón de Copilot." },
-      { titulo: "Qué se desbloquea", texto: "Elegir el modelo: además de GPT, aparece Claude. Lo vemos en los dos bloques que siguen." },
-      { texto: "Copilot dentro de tus herramientas: el botón en Word, Excel, PowerPoint, Outlook y Teams, trabajando sobre el archivo que tienes abierto." },
-      { texto: "Una búsqueda más confiable en tus correos y documentos, y más archivos por vez que en el básico." },
-      { texto: "Dos agentes de fábrica, el Investigador y el Analista, que vemos en la sesión 4. Y la conversación por voz también en el computador." },
-      { titulo: "¿Para quién vale la pena?", texto: "Cuesta alrededor de 20 lucas al mes por persona. La cuenta es simple: si te ahorra una hora al mes, ya se pagó. Tiene más sentido partir por quienes viven en Excel, Word y reuniones que repartirlo parejo." },
-      { texto: "¿Sigues en Basic? Haz esta sesión igual. Casi todos los ejercicios se pueden hacer desde el chat, adjuntando el archivo." }
+      { titulo: "¿Lo tienes activado?", texto: "Mira abajo a la izquierda del chat, junto a tu nombre. Si dice Premium, listo.", img: S3 + "mi-plan.webp", media: true },
+      { texto: "¿Te lo acaban de asignar y no aparece? Cierra sesión, vuelve a entrar y actualiza Office." },
+      { titulo: "Qué se suma", texto: "El mismo Copilot, con más motor:",
+        lamina: { cards: [
+          { tag: "Incluido con tu correo", h: "Basic", items: ["💬 Chat en la web y el celular", "🧠 Motor GPT", "🎙️ Memoria y dictado"] },
+          { tono: "oscuro", tag: "Cerca de 20 lucas al mes", h: "Premium", items: ["✳️ GPT y también Claude", "📎 Dentro de Word, Excel y PowerPoint", "🔎 Busca mejor en tus archivos", "🤖 Investigador y Analista"] } ] } },
+      { texto: "Agentes listos para usar, en el menú de la izquierda. Los vemos en la sesión 4.", img: S3 + "agentes-fabrica.webp", media: true },
+      { titulo: "¿Vale la pena?", texto: "Si te ahorra una hora al mes, ya se pagó. Los precios cambian: tómalos como referencia.", img: S3 + "planes.webp" },
+      { texto: "¿Sigues en Basic? Haz la sesión igual: adjunta el archivo en el chat y pide lo mismo." }
     ],
     pro_tip: "Antes de pedir la licencia, anota durante una semana las tareas en que Copilot Basic se te quedó corto. Con esa lista, la conversación con tu jefatura dura dos minutos.",
     desafio: {
@@ -298,17 +302,25 @@ const AJUSTES = {
   "razonamientos-premium": {
     nuevo: true, id: "razonamientos-premium",
     nombre: "Razonamientos en Copilot Premium", habilidad: "Elegir modelo", emoji: "🎛️",
-    descripcion: "En Premium ya no eliges solo cuánto piensa: también eliges quién piensa. Dos decisiones, menos de cinco segundos.",
-    lamina: { titulo: "Dos decisiones, cinco segundos", sub: "Punto de partida: si dudas, pregúntales lo mismo a los dos", cards: [
-      { tag: "Modelo", h: "GPT", p: "Para lo visual.", items: ["Presentaciones en PowerPoint", "Generar imágenes"] },
-      { tono: "oscuro", tag: "Modelo", h: "Claude", p: "Para analizar y razonar.", items: ["Planillas de Excel", "Contratos y documentos largos"] } ] },
+    portada: S3 + "auto-pregunta.webp",
+    descripcion: "¿Tú qué le responderías? Mira lo que contestaron dos modelos distintos.",
     pasos: [
-      { texto: "En la sesión 2 vimos la primera decisión: respuesta rápida o razonamiento profundo. En Premium, en ese mismo menú de arriba, se suma la segunda: qué modelo quieres que conteste." },
-      { titulo: "Decisión 1: cuánto piensa", texto: "La regla no cambia. Si se equivoca y no pasa nada, rápido. Si hay plata, plazos o firmas de por medio, profundo." },
-      { titulo: "Decisión 2: quién piensa", texto: "GPT: la recomendación para presentaciones en PowerPoint y para generar imágenes." },
-      { texto: "Claude: la recomendación para planillas de Excel, documentos largos y razonamiento en general." },
-      { texto: "Esto cambia mes a mes, porque los modelos se actualizan todo el tiempo. Tómalo como punto de partida y no como ley: si tienes dudas, pregunta lo mismo a los dos." },
-      { titulo: "En la práctica", texto: "Corregir un correo a un proveedor: cualquiera, en rápido. Analizar el presupuesto de una obra: Claude, profundo. Armar la presentación para el directorio: GPT. Revisar un contrato: Claude, profundo." }
+      { titulo: "Misma pregunta, dos cerebros", texto: "Uno te manda a lavar el auto… sin el auto. Por eso importa elegir quién piensa.",
+        imgs: [S3 + "auto-mal.webp", S3 + "auto-bien.webp"], pies: ["😅 Modelo liviano: «anda caminando»", "🧠 Modelo que razona: «el auto no camina solo»"] },
+      { titulo: "Dónde se elige", texto: "Todo está en un solo menú, arriba del chat. Toca los números:",
+        mapa: { img: S3 + "menu.webp", puntos: [
+          [76, 5.5, "Ábrelo aquí", "Haz clic donde dice «Automático»."],
+          [26, 38.5, "Respuesta rápida", "Si se equivoca y no pasa nada."],
+          [26, 52, "Razonamiento profundo", "Si hay plata, plazos o firmas."],
+          [26, 72, "Claude", "Planillas y documentos largos."],
+          [26, 88, "GPT", "Presentaciones e imágenes."] ] } },
+      { titulo: "En la práctica", texto: "Cuatro tareas de una semana cualquiera:",
+        lamina: { cards: [
+          { tag: "⚡ Rápido", h: "✉️ Correo a un proveedor", p: "Cualquiera de los dos." },
+          { tono: "oscuro", tag: "🧠 Profundo · Claude", h: "📊 Presupuesto de una obra", p: "Hay plata de por medio." },
+          { tono: "oscuro", tag: "🧠 Profundo · Claude", h: "📄 Revisar un contrato", p: "Hay una firma de por medio." },
+          { tag: "🎨 GPT", h: "📽️ PPT para el directorio", p: "Lo visual es lo suyo." } ] } },
+      { texto: "Los modelos cambian mes a mes. ¿Dudas? Pregúntales lo mismo a los dos." }
     ],
     pro_tip: "Para decisiones importantes, usa los dos modelos como si fueran dos asesores: donde coinciden, avanza con más confianza; donde se contradicen, ahí está justo lo que tienes que verificar tú.",
     desafio: {
@@ -319,18 +331,17 @@ const AJUSTES = {
   "claude-en-copilot": {
     nuevo: true, id: "claude-en-copilot",
     nombre: "Claude dentro de Copilot", habilidad: "Claude", emoji: "✳️",
-    descripcion: "No necesitas otra cuenta: con Premium, Claude ya está adentro de Copilot. Cuándo elegirlo y cómo sacarle provecho.",
-    lamina: { titulo: "¿Cuándo llamar a Claude?", sub: "Tres trabajos donde se nota la diferencia", cards: [
-      { tag: "Planillas", h: "«¿Dónde nos pasamos?»", p: "Presupuesto contra gasto real, con explicación." },
-      { tono: "oscuro", tag: "Documentos largos", h: "«¿Qué multas hay?»", p: "Bases y contratos, con la página de cada cita." },
-      { tag: "Decisiones", h: "«Critícame esto»", p: "Un segundo par de ojos que no te da la razón porque sí." } ] },
+    portada: S3 + "motores.webp",
+    descripcion: "Copilot arrienda motores: el de ChatGPT y el de Claude. No necesitas otra cuenta.",
     pasos: [
-      { texto: "Claude es el modelo de Anthropic. Copilot no es un modelo sino un entorno que arrienda motores, y por eso puede ofrecerte GPT y Claude en el mismo lugar." },
-      { titulo: "Cómo elegirlo", texto: "En el menú de arriba del chat, donde dice «Automático», selecciona Claude. Si no aparece, lo más probable es que estés en el plan básico, donde está GPT, que tampoco está nada de mal. Si tienes Premium y aun así no sale, pregúntale al administrador de Microsoft de la empresa: tiene que estar habilitado." },
-      { texto: "El sello verde de protección de datos es de Copilot, así que aplica igual cuando eliges Claude: tu información no se usa para entrenar los modelos." },
-      { titulo: "Dónde rinde más", texto: "Planillas: explicar qué hace una fórmula, encontrar inconsistencias, comparar presupuesto contra gasto real." },
-      { texto: "Documentos largos: bases de licitación, contratos, informes técnicos. Pídele que cite la sección exacta de donde sacó cada cosa, para que puedas ir a comprobarlo." },
-      { texto: "Pensar contigo: explícale una decisión y pídele que la critique, no que te encuentre la razón." }
+      { titulo: "Elígelo en dos clics", texto: "Abre el menú «Automático» y marca Claude. El número de versión va cambiando: usa el más nuevo.", img: S3 + "elige-claude.webp", angosta: true },
+      { texto: "¿No aparece? O estás en Basic, o lo tiene que habilitar el administrador de Microsoft de la empresa." },
+      { titulo: "¿Cuándo llamarlo?", texto: "Tres trabajos donde se nota la diferencia:",
+        lamina: { cards: [
+          { tag: "📊 Planillas", h: "«¿Dónde nos pasamos?»", p: "Presupuesto contra gasto real." },
+          { tono: "oscuro", tag: "📄 Documentos largos", h: "«¿Qué multas hay?»", p: "Bases y contratos, con la página de cada cita." },
+          { tag: "🤔 Decisiones", h: "«Critícame esto»", p: "Que no te dé la razón porque sí." } ] } },
+      { texto: "El sello verde 🛡️ también aplica con Claude: tu información no se usa para entrenar los modelos." }
     ],
     pro_tip: "No le pidas «analiza este Excel». Pídele «compara la columna de gasto real contra el presupuesto y dime las tres desviaciones más grandes, con su explicación probable». La especificidad es todo.",
     desafio: {
@@ -339,15 +350,20 @@ const AJUSTES = {
     }
   },
   "copilot-word": {
-    portada: "cover_v2.jpg",
-    descripcion: "Del documento en blanco al borrador en un minuto. Y del borrador de 20 páginas a la versión que alguien va a leer.",
+    portada: S3 + "obra-word.webp",
+    descripcion: "De tus notas sueltas a un informe listo para enviar.",
     pasos: [
-      { texto: "Abre Word y haz clic en el ícono de Copilot, arriba a la derecha. Se abre un panel al costado con el que conversas sobre el documento." },
-      { titulo: "Partir desde cero", texto: "En un documento vacío, haz clic en este ícono y describe lo que necesitas: tipo de documento, para quién es, largo y tono.", img: "paso2_v2.jpg", angosta: true },
-      { titulo: "Trabajar uno que ya existe", texto: "Pídele que lo resuma, que acorte una sección, que cambie el tono o que revise que los montos, las fechas y los nombres coincidan en todo el texto." },
-      { texto: "Fíjate en el modo: con «Permitir la edición», Copilot cambia el documento directamente. Con «Solo chat», te propone el texto y tú decides qué copias.", img: "paso1_v2.jpg", angosta: true },
-      { texto: "Para un contrato o una carta importante, parte en «Solo chat». Así revisas cada cambio antes de que entre al documento." },
-      { titulo: "Dónde se nota en CVital", texto: "Informes de avance, cartas a mandantes y proveedores, procedimientos, actas y adaptar al 2027 un contrato del año pasado." }
+      { titulo: "Ábrelo", texto: "En Word, haz clic en el ícono de Copilot, arriba a la derecha.", img: S3 + "word-abrir.webp", media: true },
+      { titulo: "Elige cuánto lo dejas tocar", texto: "Antes de pedirle algo, mira en qué modo está:",
+        mapa: { img: "paso1_v2.jpg", puntos: [
+          [5, 9, "Permitir la edición", "Cambia el documento directo. Ideal para borradores."],
+          [5, 37, "Solo chat", "Te propone y tú decides. Úsalo en contratos y cartas importantes."] ] } },
+      { titulo: "Qué pedirle", texto: "Cópiale la idea a estos tres:",
+        lamina: { cards: [
+          { tag: "✍️ Desde cero", h: "«Escribe un informe de una página para la gerencia»" },
+          { tono: "oscuro", tag: "✂️ Acortar", h: "«Déjalo en la mitad, sin perder los plazos»" },
+          { tag: "🔍 Revisar", h: "«¿Coinciden montos, fechas y nombres?»" } ] } },
+      { texto: "¿Lo pediste desde el chat y no desde Word? Descarga el resultado: el original puede no cambiar." }
     ],
     pro_tip: "Adjunta un documento anterior que haya quedado bueno y dile: «escribe este nuevo informe con la misma estructura y tono». Es más efectivo que describirle tu estilo.",
     desafio: {
@@ -356,18 +372,21 @@ const AJUSTES = {
     }
   },
   "copilot-excel": {
-    portada: IMG + "excel.jpg",
-    descripcion: "Pregúntale a la planilla en español: fórmulas, gráficos, desviaciones y errores, sin acordarte de la sintaxis.",
+    portada: S3 + "obra-excel.webp",
+    descripcion: "Pregúntale a la planilla en español. Sin fórmulas.",
     pasos: [
-      { texto: "Antes de abrir Copilot, ordena la planilla: es la mitad del resultado. Un solo encabezado por columna, sin celdas combinadas, sin imágenes entre medio, y los datos con formato de tabla (Insertar → Tabla).",
+      { titulo: "Primero, ordena", texto: "Es la mitad del resultado:",
         lamina: { cards: [
-          { tono: "rojo", tag: "Así se enreda", h: "Planilla «bonita»", items: ["Títulos en celdas combinadas", "Dos filas de encabezado", "Logo y subtotales entre medio"] },
-          { tono: "verde", tag: "Así te entiende", h: "Planilla ordenada", items: ["Un encabezado por columna", "Una fila por registro", "Formato de tabla"] } ] } },
-      { texto: "Guarda el archivo en OneDrive, ábrelo desde ahí y haz clic en Copilot, arriba a la derecha." },
-      { titulo: "Pregúntale como a un analista", texto: "«¿En qué partidas nos pasamos del presupuesto?», «agrega una columna con el porcentaje de avance», «hazme un gráfico del gasto por mes»." },
-      { texto: "Pídele que te explique la fórmula que escribió. Así la puedes revisar, y de pasada aprendes." },
-      { titulo: "Pídele que busque errores", texto: "Es de lo que más rinde: «revisa esta planilla y dime qué fórmulas están rotas y qué celdas tienen un número escrito a mano donde debería haber un cálculo»." },
-      { texto: "En Premium, para Excel, elige Claude. Y siempre comprueba un par de cifras a mano antes de presentar algo." }
+          { tono: "rojo", tag: "❌ Así se enreda", h: "Planilla «bonita»", items: ["Celdas combinadas", "Dos filas de encabezado", "Logo y subtotales entre medio"] },
+          { tono: "verde", tag: "✅ Así te entiende", h: "Planilla ordenada", items: ["Un encabezado por columna", "Una fila por registro", "Insertar → Tabla"] } ] } },
+      { titulo: "Ábrelo", texto: "Guarda el archivo en OneDrive y haz clic en Copilot. Según tu versión, está arriba o flotando abajo a la derecha.", img: S3 + "excel-abrir.webp", media: true },
+      { titulo: "Elige Claude", texto: "Con Premium, en el panel que se abre, cambia el modelo a Claude.", img: S3 + "excel-claude.webp" },
+      { titulo: "Pregúntale como a un analista", texto: "Mientras más concreto, mejor:",
+        lamina: { cards: [
+          { tag: "💸 Desviaciones", h: "«¿En qué partidas nos pasamos?»" },
+          { tono: "oscuro", tag: "🐞 Errores", h: "«¿Qué fórmulas están rotas?»" },
+          { tag: "📈 Gráficos", h: "«Grafica el gasto por mes»" } ] } },
+      { texto: "Antes de presentar, comprueba dos o tres cifras a mano." }
     ],
     pro_tip: "Dile qué decisión vas a tomar con el análisis. «Analiza los costos» te da un resumen; «necesito decidir qué partida renegociar primero» te da una respuesta.",
     desafio: {
@@ -376,18 +395,20 @@ const AJUSTES = {
     }
   },
   "copilot-powerpoint": {
-    portada: "cover_v2.jpg",
-    descripcion: "De un documento que ya tienes a una presentación que se puede mostrar. Copilot arma; tú decides qué contar.",
+    portada: S3 + "obra-ppt.webp",
+    descripcion: "Copilot arma las láminas. Tú decides qué contar.",
     pasos: [
-      { texto: "Abre PowerPoint y haz clic en Copilot. También lo encuentras en el ícono que aparece junto a la lámina, como en la imagen." },
-      { titulo: "Dos caminos", texto: "Desde cero: «crea una presentación de 8 láminas sobre [TEMA], para [PÚBLICO]». Rápido, pero más genérico." },
-      { texto: "Desde un documento: adjunta un Word o un informe y pídele la presentación a partir de ese archivo. Lejos el mejor camino, porque el contenido ya es tuyo." },
-      { titulo: "Define tú la forma", texto: "Dile cuántas láminas, cuánto texto por lámina, si quieres gráficos y para quién es. Si no lo dices, lo decide ella." },
-      { texto: "¿Quieres el formato de la empresa? Parte desde la plantilla corporativa ya abierta, en vez de una presentación en blanco." },
-      { texto: "Después itera lámina por lámina: «esta tiene mucho texto, déjala en tres ideas», «cambia el título por la conclusión».",
+      { titulo: "Ábrelo", texto: "Haz clic en el ícono de Copilot que flota abajo a la derecha. En otras versiones está arriba, en la barra.", img: S3 + "ppt-abrir.webp" },
+      { texto: "Se abre el panel. Arriba eliges el modelo y abajo escribes lo que quieres.", img: S3 + "ppt-panel.webp" },
+      { titulo: "Dos caminos", texto: "Uno es lejos mejor que el otro:",
         lamina: { cards: [
-          { tono: "rojo", tag: "Título que no dice nada", h: "Avance de obra", p: "Hay que explicarlo en voz alta." },
-          { tono: "verde", tag: "Título que ya es la conclusión", h: "Vamos 3 semanas atrasados por hormigón", p: "Se entiende sin nadie al lado." } ] } }
+          { tono: "ambar", tag: "🎲 Desde cero", h: "«Hazme una PPT sobre seguridad»", p: "Rápido, pero genérico." },
+          { tono: "verde", tag: "⭐ Desde tu documento", h: "«Con este informe, haz 5 láminas»", p: "El contenido ya es tuyo." } ] } },
+      { titulo: "El título lo es todo", texto: "Pídele que cada título sea la conclusión:",
+        lamina: { cards: [
+          { tono: "rojo", tag: "❌ No dice nada", h: "Avance de obra" },
+          { tono: "verde", tag: "✅ Se entiende solo", h: "Vamos 3 semanas atrasados por hormigón" } ] } },
+      { texto: "¿Quieres el formato de la empresa? Abre primero la plantilla corporativa." }
     ],
     pro_tip: "Pídele que el título de cada lámina sea la conclusión y no el tema. «Avance de obra» no dice nada; «Vamos 3 semanas atrasados por hormigón» se entiende sin explicarla.",
     desafio: {
