@@ -310,8 +310,10 @@
         err.textContent = (data.error || 'No se pudo entrar.') + (data.detail ? ` — ${data.detail}` : '');
         err.classList.add('show'); return;
       }
-      PART = data.participantes || [];
-      PROG = data.progreso || [];
+      // CVital tiene otro temario y su propia vista (/cvital/resultados): medido
+      // contra las sesiones de Claude, su avance saldría mal.
+      PART = (data.participantes || []).filter(p => p.empresa_slug !== 'cvital');
+      PROG = (data.progreso || []).filter(g => !String(g.concepto || '').startsWith('cvital/'));
       await cargarNombres();
       document.getElementById('login').style.display = 'none';
       document.getElementById('panel').style.display = 'block';

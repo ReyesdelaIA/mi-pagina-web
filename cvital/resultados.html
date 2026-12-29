@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Resultados · CVital · Reyes IA</title>
+  <link rel="icon" type="image/png" href="/icon%20reyes%20IA.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing:border-box; margin:0; padding:0; }
+    :root { --ink:#233746; --acc:#0C7D70; --teal:#35BFAE; --muted:#5b6b74; --line:#dfe6e5; }
+    body { font-family:'Poppins',system-ui,sans-serif; background:#f3f6f5; color:var(--ink); min-height:100vh; }
+    nav { background:var(--ink); color:#fff; padding:12px 24px; display:flex; align-items:center; gap:16px; }
+    nav .l { background:#fff; border-radius:9px; padding:5px 9px; display:flex; } nav .l img { height:36px; }
+    nav b { font-size:16px; } nav span { font-size:12px; opacity:.7; display:block; }
+    .login { max-width:380px; margin:80px auto; background:#fff; border:1px solid var(--line); border-radius:18px; padding:28px; }
+    .login h1 { font-size:20px; } .login p { font-size:13px; color:var(--muted); margin:6px 0 18px; }
+    input { width:100%; padding:12px 14px; border:1px solid #c4d0cf; border-radius:10px; font:inherit; font-size:14px; }
+    button { font:inherit; font-weight:600; font-size:13px; border:0; border-radius:10px; padding:11px 16px; background:var(--acc); color:#fff; cursor:pointer; }
+    button:hover { filter:brightness(1.08); }
+    .login button { width:100%; margin-top:12px; } .err { color:#B91C1C; font-size:13px; margin-top:12px; }
+    main { max-width:1160px; margin:0 auto; padding:26px 20px 60px; }
+    .top { display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:18px; }
+    .top h1 { font-size:24px; letter-spacing:-.02em; }
+    .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+    .kpi, .card { background:#fff; border:1px solid var(--line); border-radius:16px; }
+    .kpi { padding:16px 18px; } .kpi b { font-size:28px; display:block; line-height:1.2; } .kpi span { font-size:12.5px; color:var(--muted); }
+    h2 { font-size:16px; margin:28px 0 10px; }
+    .nota { font-size:12.5px; color:var(--muted); margin:-4px 0 10px; }
+    .card { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:13px; min-width:860px; }
+    th { text-align:left; font-size:11.5px; color:var(--muted); font-weight:600; padding:12px 14px; border-bottom:1px solid var(--line); }
+    td { padding:12px 14px; border-bottom:1px solid #edf1f0; vertical-align:top; }
+    tr.p { cursor:pointer; } tr.p:hover td { background:#f6faf9; }
+    .n { font-weight:600; } .m { font-size:11.5px; color:var(--muted); }
+    .n button { all:unset; cursor:pointer; font-weight:600; } .n button:focus-visible { outline:2px solid var(--teal); }
+    .bar { width:90px; height:7px; border-radius:9px; background:#e3ebea; overflow:hidden; margin-top:6px; } .bar i { display:block; height:100%; background:var(--teal); }
+    .det td { background:#f6faf9; } .dg { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+    .dg h3 { font-size:12.5px; margin-bottom:6px; } .dg li { list-style:none; font-size:12px; padding:2px 0; } .dg .no { color:#8a979d; }
+    .dg .mal { color:#B91C1C; margin-top:6px; } .vacio { padding:36px; text-align:center; color:var(--muted); font-size:14px; }
+    .preg { padding:14px 18px; border-bottom:1px solid #edf1f0; display:flex; gap:16px; align-items:baseline; font-size:13px; } .preg:last-child { border:0; }
+    .preg b { min-width:52px; color:#B91C1C; font-size:16px; }
+    [hidden] { display:none !important; }
+    @media(max-width:760px){ .kpis { grid-template-columns:1fr 1fr; } }
+  </style>
+</head>
+<body>
+<nav><div class="l"><img src="/cvital/logo-vital.png" alt="Vital Construcción" /></div><div><b>Resultados del programa Copilot</b><span>Vista interna de Reyes IA</span></div></nav>
+
+<form class="login" id="login">
+  <h1>Entrar a los resultados</h1>
+  <p>Usa la misma contraseña del panel del Portal Claude.</p>
+  <input type="password" id="pw" aria-label="Contraseña" placeholder="Contraseña" autocomplete="current-password" />
+  <button>Entrar</button>
+  <div class="err" id="err" role="alert"></div>
+</form>
+
+<main id="panel" hidden>
+  <div class="top"><h1>CVital</h1><button id="csv">Descargar para Excel</button></div>
+  <div class="kpis" id="kpis"></div>
+  <h2>Qué hizo cada persona</h2>
+  <p class="nota">Haz clic en un nombre para ver su detalle.</p>
+  <div class="card" id="tabla"></div>
+  <h2>Preguntas que más se fallan</h2>
+  <p class="nota">Cuenta la primera respuesta de cada persona. Sirve para saber qué reforzar.</p>
+  <div class="card" id="fallos"></div>
+</main>
+
+<!-- El temario y la forma de guardar salen de portal.js: una sola fuente de verdad -->
+<script src="/cvital/portal.js?v=202612291"></script>
+<script>
+  const $ = id => document.getElementById(id);
+  let GENTE = [];
+
+  $('login').onsubmit = async e => {
+    e.preventDefault();
+    $('err').textContent = '';
+    try {
+      const r = await fetch('/api/claude-panel', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ password: $('pw').value }) });
+      const d = await r.json();
+      if (!r.ok) { $('err').textContent = d.error || 'No se pudo entrar.'; return; }
+      await cargarBloques();
+      armar(d);
+      $('login').hidden = true; $('panel').hidden = false;
+    } catch (x) { $('err').textContent = 'Error de conexión. Intenta de nuevo.'; }
+  };
+
+  function armar(d){
+    const prog = d.progreso.filter(g => String(g.concepto || '').startsWith(PREF));
+    const resp = d.respuestas.filter(r => r.empresa_slug === EMPRESA_SLUG && r.pregunta >= PREG_BASE);
+    const conAvance = new Set(prog.map(g => g.participante_id));
+    GENTE = d.participantes
+      .filter(p => p.empresa_slug === EMPRESA_SLUG || conAvance.has(p.id))
+      .map(p => {
+        const mias = prog.filter(g => g.participante_id === p.id);
+        const ses = TALLERES.map(t => {
+          const g = mias.filter(x => deBase(x.taller) === t.n);
+          const ids = tipo => new Set(g.filter(x => x.tipo === tipo).map(x => x.concepto.slice(PREF.length)));
+          const c = ids('concepto'), e = ids('ejercicio'), ej = ejerciciosDe(t.n);
+          const quiz = g.find(x => x.tipo === 'quiz') || null, des = g.some(x => x.tipo === 'desafio');
+          const cOk = t.conceptos.filter(i => c.has(i)), eOk = ej.filter(i => e.has(i.id));
+          const malas = resp.filter(r => r.participante_id === p.id && deBase(r.taller) === t.n && !r.correcta).map(r => t.quiz[r.pregunta - PREG_BASE]).filter(Boolean);
+          const hechos = cOk.length + eOk.length + (quiz ? 1 : 0) + (des ? 1 : 0), total = t.conceptos.length + ej.length + 2;
+          return { t, c, e, ej, quiz, des, cOk, eOk, malas, hechos, total };
+        });
+        const hechos = ses.reduce((a, s) => a + s.hechos, 0);
+        return { p, ses, pct: Math.round(hechos / totalPasos() * 100), listas: ses.filter(s => s.hechos === s.total).length };
+      })
+      .sort((a, b) => b.pct - a.pct || a.p.nombre.localeCompare(b.p.nombre));
+    pintar(resp);
+  }
+
+  const nom = id => BLOQUES[id] ? BLOQUES[id].nombre : id;
+  const fecha = f => f ? new Date(f).toLocaleDateString('es-CL', { day:'numeric', month:'short' }) : '—';
+
+  function pintar(resp){
+    const n = GENTE.length;
+    const q = GENTE.flatMap(g => g.ses).filter(s => s.quiz && s.quiz.quiz_total);
+    const prom = q.length ? Math.round(q.reduce((a, s) => a + s.quiz.quiz_score / s.quiz.quiz_total, 0) / q.length * 100) + '%' : '—';
+    $('kpis').innerHTML = [[n, 'Personas inscritas'], [n ? Math.round(GENTE.reduce((a, g) => a + g.pct, 0) / n) + '%' : '—', 'Avance promedio'],
+      [GENTE.filter(g => g.listas === TALLERES.length).length, 'Terminaron el programa'], [prom, 'Acierto en los quiz']]
+      .map(k => `<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+
+    $('tabla').innerHTML = !n ? '<div class="vacio">Todavía no entra nadie. Cuando alguien complete el formulario, aparece acá.</div>' : `<table>
+      <thead><tr><th>Persona</th><th>Cargo</th><th>Avance</th>${TALLERES.map(t => `<th>Sesión ${t.n}</th>`).join('')}<th>Última visita</th></tr></thead><tbody>
+      ${GENTE.map((g, i) => `<tr class="p" data-i="${i}">
+        <td><div class="n"><button aria-expanded="false">${esc(g.p.nombre)}</button></div><div class="m">${esc(g.p.email)}</div></td>
+        <td>${esc(g.p.cargo || '—')}<div class="m">${esc(g.p.empresa)}</div></td>
+        <td><b>${g.pct}%</b><div class="bar"><i style="width:${g.pct}%"></i></div></td>
+        ${g.ses.map(s => `<td>${s.hechos === s.total ? '⭐ Completa' : s.hechos ? `${s.hechos} de ${s.total} pasos` : '<span class="m">Sin empezar</span>'}
+          <div class="m">${s.quiz ? `Quiz ${s.quiz.quiz_score}/${s.quiz.quiz_total}` : ''}</div></td>`).join('')}
+        <td>${fecha(g.p.last_seen)}</td></tr>
+      <tr class="det" id="d${i}" hidden><td colspan="8"><div class="dg">${g.ses.map(s => `<div><h3>${esc(s.t.title)}</h3><ul>
+        ${s.t.conceptos.map(c => `<li class="${s.c.has(c) ? '' : 'no'}">${s.c.has(c) ? '✓' : '○'} ${esc(nom(c))}</li>`).join('')}
+        <li>Ejercicios: ${s.eOk.length} de ${s.ej.length}</li><li>Desafío: ${s.des ? 'hecho' : 'pendiente'}</li></ul>
+        ${s.malas.length ? `<ul class="mal">${s.malas.map(m => `<li>✗ ${esc(m.q)}</li>`).join('')}</ul>` : ''}</div>`).join('')}</div></td></tr>`).join('')}
+      </tbody></table>`;
+    document.querySelectorAll('tr.p').forEach(tr => tr.onclick = () => {
+      const d = $('d' + tr.dataset.i); d.hidden = !d.hidden;
+      tr.querySelector('button').setAttribute('aria-expanded', String(!d.hidden));
+    });
+
+    const f = {};
+    resp.forEach(r => { const k = r.taller + '|' + r.pregunta; f[k] = f[k] || { r, n:0, mal:0 }; f[k].n++; if (!r.correcta) f[k].mal++; });
+    const top = Object.values(f).filter(x => x.mal).sort((a, b) => b.mal / b.n - a.mal / a.n || b.mal - a.mal).slice(0, 5);
+    $('fallos').innerHTML = top.map(x => {
+      const t = T(deBase(x.r.taller)), p = t && t.quiz[x.r.pregunta - PREG_BASE];
+      return p ? `<div class="preg"><b>${Math.round(x.mal / x.n * 100)}%</b><div>${esc(p.q)}<div class="m">Sesión ${t.n} · la fallaron ${x.mal} de ${x.n}</div></div></div>` : '';
+    }).join('') || '<div class="vacio">Sin errores registrados todavía.</div>';
+  }
+
+  $('csv').onclick = () => {
+    // Un texto que parte con = + - @ Excel lo ejecuta como fórmula: se neutraliza
+    const cel = v => { let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+    const filas = [['Nombre','Email','Empresa','Cargo','Avance %', ...TALLERES.flatMap(t => [`S${t.n} pasos`, `S${t.n} quiz`, `S${t.n} ejercicios`, `S${t.n} desafío`]), 'Última visita']]
+      .concat(GENTE.map(g => [g.p.nombre, g.p.email, g.p.empresa, g.p.cargo, g.pct,
+        ...g.ses.flatMap(s => [`${s.hechos} de ${s.total}`, s.quiz ? `${s.quiz.quiz_score} de ${s.quiz.quiz_total}` : '', `${s.eOk.length} de ${s.ej.length}`, s.des ? 'Sí' : 'No']), fecha(g.p.last_seen)]));
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + filas.map(f => f.map(cel).join(';')).join('\r\n')], { type:'text/csv;charset=utf-8' }));
+    a.download = 'resultados-cvital.csv'; a.click(); URL.revokeObjectURL(a.href);
+  };
+</script>
+</body>
+</html>

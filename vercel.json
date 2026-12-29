@@ -2,6 +2,30 @@
   "outputDirectory": ".",
   "rewrites": [
     {
+      "source": "/cvital",
+      "destination": "/cvital/index.html"
+    },
+    {
+      "source": "/cvital/resultados",
+      "destination": "/cvital/resultados.html"
+    },
+    {
+      "source": "/cvital/taller-1",
+      "destination": "/cvital/taller.html?n=1"
+    },
+    {
+      "source": "/cvital/taller-2",
+      "destination": "/cvital/taller.html?n=2"
+    },
+    {
+      "source": "/cvital/taller-3",
+      "destination": "/cvital/taller.html?n=3"
+    },
+    {
+      "source": "/cvital/taller-4",
+      "destination": "/cvital/taller.html?n=4"
+    },
+    {
       "source": "/newell",
       "destination": "/newell/index.html"
     },
