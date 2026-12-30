@@ -98,8 +98,8 @@ const TALLERES = [
     label: "Sesión 4 · Agentes",
     title: "Agentes y creación con Copilot",
     dur: "Online · A tu ritmo · Hands-On",
-    resumen: "El salto de conversar a delegar: agentes propios, dashboards en HTML, artefactos y cuadernos por proyecto.",
-    conceptos: ["agentes-basicos", "intro-agentes-copilot", "html-con-copilot", "artefactos-copilot", "cuadernos-copilot"],
+    resumen: "El salto de conversar a delegar: agentes propios, dashboards en HTML, artefactos y tus propios proyectos en Copilot.",
+    conceptos: ["agentes-basicos", "intro-agentes-copilot", "html-con-copilot", "artefactos-copilot", "proyectos-copilot", "cuadernos-copilot"],
     desafio: {
       titulo: "Tu primer agente para CVital",
       intro: "Piensa en una revisión que haces todas las semanas —contratos de proveedores, estados de pago, planillas de gestión— y construye un agente que la haga contigo.",
@@ -118,7 +118,7 @@ const TALLERES = [
       { q: "Quieres un agente que detecte variaciones en las planillas de gestión de cada mes. ¿Qué le dejas cargado como conocimiento fijo?", opts: ["La planilla de referencia, para comparar las nuevas", "Todas las planillas de la empresa, para que sepa más", "La planilla nueva de cada mes, reemplazando la anterior", "Un pantallazo del último informe que hiciste a mano"], correct: 0, explain: "La base queda fija y tú solo subes la planilla nueva: si la reemplazaras cada mes, no tendría contra qué comparar. El agente compara y te entrega variaciones, hallazgos y desviaciones, siempre con el mismo formato." },
       { q: "Necesitas juntar todas las veces que un proyecto se atrasó, buscando en correos, reuniones y documentos. ¿Qué agente usas?", opts: ["El Analista, porque hay fechas y plazos de por medio", "Uno propio, porque los de fábrica no leen correos", "El Investigador, porque recorre muchas fuentes a la vez", "Un cuaderno, porque ahí ya están todos tus correos"], correct: 2, explain: "El Investigador recorre tu ecosistema y entrega un informe con citas. El Analista es para cuando ya tienes los archivos con datos y quieres cruzarlos. Ambos vienen con Premium." },
       { q: "Hiciste un dashboard de avance de obra en HTML y quieres mandarlo por correo, sin adjuntos extra. ¿Qué nivel de la escalera necesitas?", opts: ["Nivel 1: el HTML, con el Excel por separado", "Nivel 5: conectado a los datos en vivo", "Nivel 2: arrastrando el Excel cada vez", "Nivel 3: con los datos dentro del archivo"], correct: 3, explain: "En el nivel 3 todo viaja en un solo archivo que se abre en cualquier navegador. El 1 y el 2 necesitan el Excel aparte, y el 5 es innecesario si los datos no cambian solos." },
-      { q: "Quieres hacer preguntas sobre las bases, los planos en PDF y las minutas de una sola obra, sin que se mezcle con nada más. ¿Qué ocupas?", opts: ["Un chat largo, donde vas adjuntando cada archivo", "Un cuaderno con las fuentes de esa obra", "La memoria de Copilot", "Un artefacto por cada documento"], correct: 1, explain: "Un cuaderno por proyecto: cargas las fuentes una vez y Copilot responde aterrizado en ellas, con citas." }
+      { q: "Llevas tres obras y todas las semanas conversas con Copilot sobre cada una. ¿Cómo te conviene organizarte?", opts: ["Un solo proyecto grande, con las tres obras adentro", "Un proyecto por obra, y conversar siempre desde ahí", "Chats sueltos, contándole de nuevo cada obra", "Un solo chat muy largo, para que no se pierda nada"], correct: 1, explain: "Muchos mini proyectos ganan a uno gigante. Cada uno guarda sus instrucciones, sus archivos y su historial, y no se mezcla con los demás." }
     ]
   }
 ];
@@ -129,6 +129,7 @@ const TALLERES = [
    · `nuevo: true`: el bloque existe solo acá y no se pide a /bloques. */
 const IMG = '/cvital/img/';
 const S3 = IMG + "s3/";
+const S4 = IMG + "s4/";
 const AJUSTES = {
 
   /* ---------- Sesión 1 ---------- */
@@ -467,20 +468,49 @@ const AJUSTES = {
       prompt: "Crea una lista de chequeo interactiva para visitas a obra, en un solo archivo HTML que funcione sin conexión y se vea bien en el celular. Secciones: seguridad, orden y limpieza, avance, calidad y pendientes. Cada punto se marca como cumple, no cumple o no aplica, y tiene espacio para una observación. Al final, un botón que arme el resumen de lo que no cumple para copiarlo y mandarlo."
     }
   },
+  // Guía oficial: learn.microsoft.com/en-us/copilot/cowork/cowork-projects (dic. 2026)
+  "proyectos-copilot": {
+    nuevo: true, id: "proyectos-copilot",
+    nombre: "Proyectos: deja de partir de cero", habilidad: "Proyectos", emoji: "📁",
+    portada: S4 + "proy-portada.webp",
+    descripcion: "Una carpeta con contexto: junta tus chats, tus archivos y tus instrucciones sobre un mismo tema.",
+    pasos: [
+      { titulo: "Dónde está", texto: "En el menú de la izquierda, busca «Proyectos» y haz clic en el + que está al lado. Le pones nombre, un color, y listo.", img: S4 + "proy-menu.webp", media: true },
+      { titulo: "Qué tiene adentro", texto: "Si conoces los proyectos de Claude, es la misma lógica. Toca los números:",
+        mapa: { img: S4 + "proy-dentro.webp", puntos: [
+          [3.2, 24.8, "Instrucciones", "Cómo quieres que trabaje. Se escriben una sola vez."],
+          [3.2, 45.4, "Contexto", "Los archivos de ese tema."],
+          [3.2, 66.9, "Chats", "Tu historial. También puedes sumar chats que ya tenías."],
+          [3.2, 87.4, "Pregunta desde acá", "Así responde mirando primero el proyecto."] ] } },
+      { titulo: "Piensa en mini proyectos", texto: "No armes uno gigante con todo. Haz muchos chicos: uno por obra, por informe o por tema.", img: S4 + "proy-mini.webp" },
+      { titulo: "La regla del 70%", texto: "Mi recomendación: que al menos 7 de cada 10 conversaciones partan desde un proyecto.",
+        lamina: { cards: [
+          { tono: "oscuro", tag: "📁 7 de cada 10", h: "Desde un proyecto", p: "Todo lo que vas a volver a conversar: obras, informes, licitaciones." },
+          { tag: "💬 El resto", h: "Chat suelto", p: "Lo de una sola vez: «tradúceme esta frase»." } ] } },
+      { texto: "¿Por qué? Porque el proyecto acumula contexto e historial. Mientras más lo usas, menos tienes que explicarle." },
+      { texto: "¿No te aparece? Microsoft lo está activando por etapas, partiendo por Premium y en el computador. Mientras tanto, usa un cuaderno: es lo que viene ahora." }
+    ],
+    pro_tip: "¿Le explicaste lo mismo dos veces a Copilot? Ahí hay un proyecto. Parte por esa tarea que haces todas las semanas, no por la más ambiciosa.",
+    desafio: {
+      enunciado: "Crea tres mini proyectos: una obra, un informe que se repite y un tema de tu equipo. Pega este prompt en un chat para armar las instrucciones del primero, y guárdalas en «Editar instrucciones».",
+      prompt: "Ayúdame a escribir las instrucciones de un proyecto de Copilot. El proyecto se llama [NOMBRE] y sirve para [OBJETIVO]. Trabajo en CVital, una empresa constructora, como [CARGO]. Antes de escribir, hazme entre 3 y 5 preguntas. Después redacta las instrucciones con cuatro títulos: quién soy, qué hacemos acá, cómo quiero que me respondas y reglas que nunca debes romper. Que sean cortas y directas."
+    }
+  },
   "cuadernos-copilot": {
-    nombre: "Cuadernos: un espacio por proyecto",
+    nombre: "Cuadernos: pregúntale a tus documentos",
     descripcion: "Un lugar por obra o por tema: cargas las fuentes una sola vez y Copilot responde solo con eso, citando de dónde lo sacó.",
     portada: "cover.png",
     pasos: [
-      { texto: "¿Te acuerdas de la pregunta del taller, si en Copilot se podían hacer proyectos como en Claude? Esta es la respuesta: se llaman Cuadernos. En el plan básico vienen en una versión más limitada." },
-      { titulo: "Cómo crearlo", texto: "Entra a Cuadernos (o Notebooks) desde el menú de Copilot, como en la imagen, y crea uno nuevo. Ponle el nombre de la obra o del tema." },
+      { texto: "¿En qué se diferencia de un proyecto? El proyecto es para trabajar un tema en el tiempo. El cuaderno es para interrogar un grupo de documentos. En el plan básico viene más limitado." },
+      { titulo: "Cómo crearlo", texto: "Entra a Cuadernos (o Notebooks) desde el menú de Copilot, como en la imagen, y crea uno nuevo. Microsoft les está cambiando el nombre a «Workspaces»: si ves eso, es lo mismo." },
       { texto: "Agrega las fuentes una sola vez. Con Premium puedes apuntar a archivos de OneDrive y SharePoint; en el plan básico, sube los documentos en PDF." },
       { titulo: "Cómo usarlo", texto: "Pregúntale: «¿qué dicen las bases sobre las multas por atraso?». Responde basándose en esas fuentes y te indica de dónde salió, para que lo compruebes." },
-      { texto: "¿Chat, cuaderno o agente? Chat para algo puntual. Cuaderno para consultar muchas veces los mismos documentos. Agente para repetir siempre el mismo procedimiento.",
+      { texto: "¿Cuál uso? Guíate por esto:",
         lamina: { cards: [
           { tag: "Una vez", h: "Chat", p: "«Corrígeme este correo»." },
-          { tono: "oscuro", tag: "Muchas preguntas", h: "Cuaderno", p: "«¿Qué dicen las bases de esta obra?»." },
-          { tag: "Mismo procedimiento", h: "Agente", p: "«Revisa este contrato como siempre»." } ] } }
+          { tono: "oscuro", tag: "Un tema que sigue", h: "Proyecto", p: "«Sigamos con el informe de la obra»." },
+          { tag: "Muchos documentos", h: "Cuaderno", p: "«¿Qué dicen las bases de esta obra?»." },
+          { tono: "oscuro", tag: "Mismo procedimiento", h: "Agente", p: "«Revisa este contrato como siempre»." } ] } }
     ],
     pro_tip: "Un cuaderno, un tema. Si mezclas tres obras en uno, vuelves al problema del chat desordenado. Mientras más acotadas las fuentes, más precisas las respuestas.",
     desafio: {
@@ -515,7 +545,8 @@ const HABILIDADES = {
   "intro-agentes-copilot":    ["Investigar y analizar", "elegir entre el Investigador y el Analista"],
   "html-con-copilot":         ["Armar dashboards",      "convertir un Excel en un panel que se comparte"],
   "artefactos-copilot":       ["Crear herramientas",    "pedir entregables que tu equipo puede usar"],
-  "cuadernos-copilot":        ["Organizar proyectos",   "reunir las fuentes de una obra en un solo lugar"]
+  "proyectos-copilot":        ["Trabajar por proyectos","ordenar tu trabajo en mini proyectos con contexto"],
+  "cuadernos-copilot":        ["Consultar documentos",  "reunir las fuentes de una obra y preguntarles"]
 };
 const logroDe = id => (HABILIDADES[id] || [])[1] || '';
 
@@ -544,6 +575,7 @@ const CHEQUEOS = {
   "intro-agentes-copilot":    ["Para buscar en muchos correos, reuniones y documentos a la vez, conviene el Analista.", false, "Ese es el Investigador. El Analista cruza datos que tú ya tienes."],
   "html-con-copilot":         ["Un dashboard de nivel 3 se puede mandar por correo en un solo archivo.", true, "Los datos viajan adentro y se abre en cualquier navegador."],
   "artefactos-copilot":       ["Conviene descargar el artefacto antes de juzgar cómo quedó.", true, "La vista previa en SharePoint suele salir incompleta."],
+  "proyectos-copilot":        ["Conviene tener un solo gran proyecto con todo tu trabajo adentro.", false, "Mejor muchos mini proyectos: uno por tema, cada uno con su contexto."],
   "cuadernos-copilot":        ["Mientras más obras metas en un mismo cuaderno, mejores respuestas.", false, "Un cuaderno, un tema. Fuentes acotadas, respuestas precisas."]
 };
 
@@ -552,7 +584,7 @@ const REPASO = {
   1: ["ia-tres-verdades", "prompt-tres-reglas", "prompt-tres-reglas", "prompt-tres-reglas", "ia-mundo-real"],
   2: ["copilot-intro-activacion", "copilot-tour", "razonamientos-copilot", "memoria-copilot", "copilot-voz"],
   3: ["copilot-premium", "razonamientos-premium", "copilot-excel", "copilot-powerpoint", "copilot-word"],
-  4: ["agentes-basicos", "agentes-basicos", "intro-agentes-copilot", "html-con-copilot", "cuadernos-copilot"]
+  4: ["agentes-basicos", "agentes-basicos", "intro-agentes-copilot", "html-con-copilot", "proyectos-copilot"]
 };
 
 // Una habilidad por concepto: recorrerlo la desbloquea.
@@ -561,7 +593,7 @@ const COLORES = {
   "1": ["#233746", "#34505F", "#4F6D7A", "#6F8B96"],
   "2": ["#0A5F57", "#0C7D70", "#1B8F82", "#2AA899", "#35BFAE", "#4FD3C2", "#7FDDD0"],
   "3": ["#1E4E79", "#2563A6", "#3B7FC4", "#5B9BD5", "#7FB3E0", "#A5CBEB"],
-  "4": ["#B45309", "#D97706", "#F59E0B", "#FBBF24", "#FCD34D"]
+  "4": ["#B45309", "#D97706", "#F59E0B", "#FBBF24", "#FCD34D", "#FDE68A"]
 };
 const SKILLS = TALLERES.flatMap(t =>
   t.conceptos.map((id, i) => ({ id, taller: t.n, color: COLORES[t.n][i] }))
