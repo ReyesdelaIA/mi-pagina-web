@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>El Ranking de la Legalidad</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -550,8 +550,72 @@
     color: var(--bone-dim); padding:3rem 1rem;
   }
   .fallo{ color: var(--blood-bright); }
+
+/* ===== VOTACIÓN DE LA COMISIÓN (celular primero) ===== */
+html{-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+body.fijo{overflow:hidden}
+.saludo{text-align:center;font:700 .75rem/1.5 'Space Mono',monospace;color:var(--gold);padding:0 1.4rem 1.2rem;position:relative;z-index:2}
+.ventana{max-width:732px;margin:0 auto 1rem;padding:1.5rem 1.2rem;border:1px solid rgba(201,162,75,.45);border-radius:14px;background:rgba(20,17,15,.85);text-align:center;position:relative;z-index:2;width:calc(100% - 2.8rem)}
+.ventana h2{font:700 1.3rem/1.25 'Cinzel Decorative',serif;color:var(--gold)}
+.ventana p{font-size:1.15rem;color:var(--bone-dim);margin:.4rem 0 0;line-height:1.4}
+.ventana .accion{margin-top:1rem}
+.reloj{font:700 clamp(2.2rem,11vw,3.4rem)/1.3 'Space Mono',monospace;color:#fff;font-variant-numeric:tabular-nums}
+.ventana.final .reloj{color:#ff8a7a}
+.casos{max-width:760px;margin:0 auto;padding:0 1.4rem;display:grid;gap:.8rem;position:relative;z-index:2}
+.caso{background:rgba(20,17,15,.9);border:1px solid rgba(232,226,212,.16);border-radius:14px;padding:1.1rem 1.2rem;min-width:0}
+.caso.falta{border-color:var(--gold)}
+.caso h3{font-size:1.4rem;font-weight:600;line-height:1.25}
+.caso h3 em{font:700 1rem 'Space Mono',monospace;color:var(--gold);margin-left:.4rem;white-space:nowrap}
+.dicho{font-size:1.15rem;color:var(--bone-dim);line-height:1.4;margin-top:.4rem;overflow-wrap:anywhere}
+.dicho b{color:var(--bone)}
+.salto{font:700 .75rem 'Space Mono',monospace;color:#ffb347;margin-top:.6rem}
+.pie{display:flex;justify-content:space-between;align-items:center;gap:.8rem;margin-top:.9rem;font:.75rem/1.5 'Space Mono',monospace;color:var(--bone-dim);flex-wrap:wrap}
+.accion{font:700 .78rem 'Space Mono',monospace;color:var(--gold);background:none;border:1px solid rgba(201,162,75,.5);border-radius:999px;padding:.6rem 1rem;cursor:pointer;min-height:44px}
+.accion.llena{background:var(--gold);color:#1a1409}
+.titulo-casos{text-align:center;font:700 .8rem/1.5 'Space Mono',monospace;color:var(--gold);padding:1.2rem 1.4rem .9rem;position:relative;z-index:2}
+.lista{max-height:270px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border:1px solid rgba(201,162,75,.35);border-radius:10px;text-align:left;background:#0d0b09;position:relative}
+.lista button{display:flex;align-items:center;width:100%;min-height:46px;gap:.7rem;padding:.55rem .9rem;background:none;border:0;border-bottom:1px solid rgba(232,226,212,.08);font-size:1.2rem;cursor:pointer;text-align:left;color:var(--bone)}
+.lista button span{font:700 .95rem 'Space Mono',monospace;width:2rem;flex:none;color:var(--gold)}
+.lista button i{margin-left:auto;font:700 .72rem 'Space Mono',monospace;color:#25c98a;white-space:nowrap}
+.lista button.lejos{color:var(--bone-dim)}
+.lista button[aria-pressed=true]{background:var(--gold)}
+.lista button[aria-pressed=true],.lista button[aria-pressed=true] span,.lista button[aria-pressed=true] i{color:#1a1409}
+.aqui{padding:.6rem .9rem;font:.75rem 'Space Mono',monospace;color:#ff8a7a;background:rgba(122,31,31,.3)}
+.modal{max-height:92vh;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain}
+.modal .dicho{margin-bottom:1rem}
+.modal .campo.area{font-size:1.15rem;margin-bottom:0}
+.modal .modal-err{font-size:.8rem;line-height:1.45;color:#ff8a7a}
+.modal .btn-oro,.modal .btn-fantasma{min-height:46px;font-size:.75rem;letter-spacing:.04em;text-transform:none}
+.fijos{position:sticky;bottom:0;background:#0f0c0a;padding:.7rem 0 .2rem}
+.fijos .modal-err{margin:0 0 .7rem}
+.fijos .modal-acciones{margin:0}
+.toast{max-width:calc(100vw - 2rem);width:max-content;text-align:center;font-size:.78rem;letter-spacing:.02em;text-transform:none}
+.editar{font:.7rem 'Space Mono',monospace;color:var(--gold);background:none;border:0;padding:.5rem .5rem .2rem 0;cursor:pointer;text-decoration:underline;min-height:36px}
+.name{overflow-wrap:anywhere}
+@media (max-width:560px){
+  header{padding:3.4rem 1.2rem 2.6rem}
+  .zone-label{padding-top:2rem}
+  .zone-label,.zone-label span{letter-spacing:.14em}
+  .list{padding-left:.9rem;padding-right:.9rem}
+  .casos{padding:0 .9rem}
+  .ventana{width:calc(100% - 1.8rem)}
+  .row{grid-template-columns:22px 36px 1fr auto;gap:.5rem;padding:.8rem .8rem}
+  .row:hover{transform:none}
+  .row .accion{padding:.5rem .75rem;font-size:.72rem}
+  .toast{bottom:auto;top:calc(1rem + env(safe-area-inset-top));transform:translate(-50%,-1.5rem)}
+  .modal-bg{padding:0;align-items:flex-end}
+  .modal{max-width:none;border-radius:18px 18px 0 0;padding:1.2rem 1.1rem 0}
+  .fijos{padding-bottom:calc(1rem + env(safe-area-inset-bottom))}
+  .modal .eyebrow{display:none}
+  .modal-t{font-size:1.25rem;line-height:1.25}
+  .modal-p{margin-bottom:.9rem;font-size:1.05rem}
+  .lista{max-height:min(270px,34dvh)}
+  .modal-acciones>*{flex:1;padding-left:.6rem;padding-right:.6rem}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 
@@ -567,13 +631,15 @@
     <div class="divider"><span class="line"></span><span class="skull">💀</span><span class="line"></span></div>
   </header>
 
+  <div id="panel"></div>
+
   <div class="zone-label dead">
     <span>☠ Zona de máxima legalidad ☠</span>
     <div class="fecha-ribbon" id="fecha-ribbon" style="display:none"></div>
   </div>
 
   <div class="list" id="list">
-    <!-- rows injected by JS -->
+    <div class="cargando">Consultando el Libro de Actas…</div>
   </div>
 
   <div class="mov-legenda" id="mov-legenda" style="display:none">
@@ -608,380 +674,233 @@
         <span class="who">Felipe Reyes</span>
       </div>
       <div class="seat">
-        <span class="role">Ojeador Externo Invitado</span>
-        <span class="who">José Manuel Jarpa</span>
+        <span class="role">Ojeador Invitado</span>
+        <span class="who">Chico Villaseca</span>
       </div>
     </div>
   </section>
 
   <footer>El ranking se actualiza cuando alguien comete un acto de legalidad flagrante</footer>
 
-  <div class="acceso">
-    <button class="btn-acceso" id="btn-acceso">Comisión</button>
-    <button class="btn-acceso" id="btn-nueva-edicion" style="display:none">Abrir nueva edición</button>
-    <div class="acceso-hint" id="acceso-hint">Toca a cualquiera para dictar su veredicto</div>
-  </div>
-
 </div>
 
-<!-- Acceso de la Comisión -->
-<div class="modal-bg" id="modal-login">
-  <div class="modal">
-    <span class="eyebrow">Acceso restringido</span>
-    <h3 class="modal-t">Sesión de la Comisión</h3>
-    <p class="modal-p">El ranking solo se modifica desde el Libro de Actas.</p>
-    <input class="campo" id="login-email" type="email" placeholder="Correo" autocomplete="username"/>
-    <input class="campo" id="login-pw" type="password" placeholder="Contraseña" autocomplete="current-password"/>
-    <div class="modal-err" id="login-err"></div>
-    <div class="modal-acciones">
-      <button class="btn-fantasma" id="login-cancelar">Cancelar</button>
-      <button class="btn-oro" id="login-entrar">Entrar</button>
-    </div>
-  </div>
-</div>
-
-<!-- Veredicto sobre un miembro -->
-<div class="modal-bg" id="modal-edit">
-  <div class="modal">
-    <span class="eyebrow">Veredicto</span>
-    <h3 class="modal-t" id="edit-nombre"></h3>
-    <label class="campo-lbl">Puntos de legalidad</label>
-    <input class="campo" id="edit-puntos" type="number" min="0" step="5" inputmode="numeric"/>
-    <label class="campo-lbl">
-      <span>Comentario de la Comisión</span>
-      <span class="contador" id="edit-contador">0/20 palabras</span>
-    </label>
-    <textarea class="campo area" id="edit-comentario" rows="3"
-      placeholder="Ej: Lleva muy buenos meses. Recordar que se robó la fiesta en Salinas."></textarea>
-    <div class="modal-err" id="edit-err"></div>
-    <div class="modal-acciones">
-      <button class="btn-fantasma" id="edit-cancelar">Cancelar</button>
-      <button class="btn-oro" id="edit-guardar">Guardar</button>
-    </div>
-  </div>
-</div>
-
-<!-- Confirmación para abrir una edición nueva -->
-<div class="modal-bg" id="modal-edicion">
-  <div class="modal">
-    <span class="eyebrow">Sesión de la Comisión</span>
-    <h3 class="modal-t" id="edicion-t">Abrir nueva edición</h3>
-    <p class="modal-p" id="edicion-p"></p>
-    <div class="modal-err" id="edicion-err"></div>
-    <div class="modal-acciones">
-      <button class="btn-fantasma" id="edicion-cancelar">Cancelar</button>
-      <button class="btn-oro" id="edicion-confirmar">Abrir edición</button>
-    </div>
-  </div>
-</div>
-
-<div class="badge-comision" id="badge-comision">Modo Comisión</div>
-<div class="toast" id="toast"></div>
+<div class="modal-bg" id="modal"><div class="modal" role="dialog" aria-modal="true" id="caja"></div></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 /* ============================================================================
-   El Ranking de la Legalidad — datos en Supabase (tabla legalidad_ranking)
+   El Ranking de la Legalidad
    ----------------------------------------------------------------------------
-   Lectura: pública (cualquiera que abra la página).
-   Escritura: solo con sesión iniciada. Lo garantiza RLS en la base, no esta
-   página — aunque alguien lea este código, sin sesión no puede modificar nada.
-   El orden del ranking lo manda el puntaje (mayor a menor); los puestos y las
-   zonas se recalculan solos.
+   El grupo solo lee el ranking (legalidad_publico). La Comisión entra con un
+   link personal (#c=clave) y propone o vota por funciones de Supabase, que son
+   las que validan todo: plazos, quién es quién y votos ocultos.
    ========================================================================== */
 const SB_URL = 'https://adtyiqpcddxjnxfxrkod.supabase.co';
 const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFkdHlpcXBjZGR4am54Znhya29kIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI5ODM2NjQsImV4cCI6MjA4ODU1OTY2NH0.hTKgoum0LEmrFPj7LE7VbHTMNUocxovJqmkfOsTNubA';
-const sb = supabase.createClient(SB_URL, SB_KEY);
+const CL = 'legalidad-comision', NORMAL = 2, MIN_VOTOS = 3;
+const $ = i => document.getElementById(i);
+const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 
-const MAX_PALABRAS = 20;
+let S = null, clave = null, form = null, desfase = 0, ocupado = false, cerrando = false;
 
-let data = [];
-let sesion = null;
-let editandoId = null;
-let edicion = null;
+/* ── Acceso ── */
+const leer = () => { try { return localStorage.getItem(CL); } catch { return null; } };
+const anotar = v => { try { v ? localStorage.setItem(CL, v) : localStorage.removeItem(CL); } catch {} };
+function tomarLink() {
+  const m = location.hash.match(/^#c=([\w-]+)$/);
+  if (!m) return false;
+  clave = m[1]; anotar(clave);
+  history.replaceState(null, '', location.pathname + location.search);
+  return true;
+}
 
-const $ = (id) => document.getElementById(id);
-const esc = (t) => String(t == null ? '' : t)
-  .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const palabras = (t) => (t || '').trim().split(/\s+/).filter(Boolean).length;
-
-/* ─────────────────────────────── Datos ─────────────────────────────────── */
-
+async function rpc(fn, args) {
+  let r;
+  try {
+    r = await fetch(SB_URL + '/rest/v1/rpc/' + fn, { method: 'POST', cache: 'no-store',
+      headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify(args || {}) });
+  } catch { throw new Error('Sin conexión. Inténtalo de nuevo.'); }
+  const j = await r.json().catch(() => null);
+  if (!r.ok) throw new Error(j && j.code === 'P0001' ? j.message : 'Algo falló. Inténtalo de nuevo.');
+  return j;
+}
+function recibir(d) {
+  const firma = x => x && JSON.stringify({ ...x, ahora: 0 });
+  const igual = firma(S) === firma(d);
+  S = d;
+  if (d.ahora) desfase = new Date(d.ahora) - Date.now();
+  if (!igual) pintar();
+}
 async function cargar() {
-  const { data: rows, error } = await sb
-    .from('legalidad_ranking')
-    .select('id,nombre,puntos,comentario,actualizado_en,posicion_anterior')
-    .eq('activo', true)
-    .order('puntos', { ascending: false })
-    .order('nombre', { ascending: true });
-
-  if (error) {
-    $('list').innerHTML = '<div class="fallo">No se pudo cargar el ranking</div>';
-    return;
-  }
-  data = rows || [];
-  render();
-  pintarFecha();
-  cargarEdicion();
-}
-
-// Número de edición, para el rótulo de arriba
-async function cargarEdicion() {
-  const { data: meta } = await sb.from('legalidad_meta').select('edicion').limit(1).maybeSingle();
-  edicion = meta ? meta.edicion : null;
-  const el = $('eyebrow-edicion');
-  if (el) el.innerHTML = (edicion ? 'Edición N° ' + edicion + ' &middot; ' : '') + 'Actualización en vivo';
-}
-
-// Cuántos puestos se movió respecto de la edición anterior
-function movimiento(p, puestoActual) {
-  if (p.posicion_anterior == null) return 0;
-  return p.posicion_anterior - puestoActual;
-}
-
-// Etiqueta diagonal: mes y año del último veredicto guardado
-const MESES = ['enero','febrero','marzo','abril','mayo','junio',
-               'julio','agosto','septiembre','octubre','noviembre','diciembre'];
-
-function pintarFecha() {
-  const el = $('fecha-ribbon');
-  if (!el) return;
-  const fechas = data.map(p => p.actualizado_en).filter(Boolean).map(f => new Date(f).getTime())
-    .filter(t => !isNaN(t));
-  if (!fechas.length) { el.style.display = 'none'; return; }
-  const ultima = new Date(Math.max.apply(null, fechas));
-  el.textContent = MESES[ultima.getMonth()] + ' ' + ultima.getFullYear();
-  el.style.display = '';
-}
-
-/* ─────────────────────────────── Render ────────────────────────────────── */
-
-function render() {
-  const list = $('list');
-  list.innerHTML = '';
-
-  if (!data.length) {
-    list.innerHTML = '<div class="cargando">Sin registros</div>';
-    return;
-  }
-
-  data.forEach((p, i) => {
-    const r = i + 1;
-
-    // separadores de bloque antes del 6, 11 y 16
-    if (r === 6 || r === 11 || r === 16) {
-      const gap = document.createElement('div');
-      gap.className = 'block-gap';
-      list.appendChild(gap);
+  try {
+    if (clave) {
+      try { return recibir(await rpc('legalidad_estado', { p_token: clave })); }
+      catch (e) {
+        if (!e.message.startsWith('Tu link')) throw e;
+        clave = null; anotar(null); toast(e.message);
+      }
     }
+    recibir(await rpc('legalidad_publico'));
+  } catch (e) {
+    if (!S) $('list').innerHTML = `<div class="fallo">No se pudo cargar el ranking<br><br><button class="accion" data-a="cargar">Reintentar</button></div>`;
+  }
+}
 
-    const row = document.createElement('div');
-    row.className = 'row'
-      + (r <= 5 ? ' dead' : '')
-      + (r >= 16 ? ' free' : '')
-      + (sesion ? ' editable' : '');
-    row.style.animationDelay = (i * 0.045) + 's';
+/* ── Ayudas ── */
+const ahora = () => Date.now() + desfase;
+const abierta = () => !!(S.ventana && S.ventana.abierta);
+const mociones = () => abierta() && ahora() < new Date(S.ventana.mociones_hasta);
+const persona = id => S.ranking.find(p => p.id === id);
+const caso = id => abierta() ? S.mociones.find(m => m.id === id) : null;
+const miembro = k => (S.miembros.find(m => m.clave === k) || {}).nombre || '';
+const lejos = (a, b) => Math.abs(a - b) > NORMAL;
+function reloj() {
+  const s = Math.max(0, Math.ceil((new Date(S.ventana.cierra_en) - ahora()) / 1000));
+  return [s / 3600, s % 3600 / 60, s % 60].map(x => String(Math.floor(x)).padStart(2, '0')).join(':');
+}
+let tToast;
+function toast(m) { $('toast').textContent = m; $('toast').classList.add('on'); clearTimeout(tToast); tToast = setTimeout(() => $('toast').classList.remove('on'), 3200); }
 
-    const mov = movimiento(p, r);
-    const movCls = mov > 0 ? 'sube' : mov < 0 ? 'baja' : 'igual';
-    const flecha = mov > 0 ? '▲' : mov < 0 ? '▼' : '▬';
-    const cuantos = mov !== 0 ? `<span class="cuantos">${Math.abs(mov)}</span>` : '';
-    const titulo = mov > 0 ? `Subió ${mov} ${mov === 1 ? 'puesto' : 'puestos'}`
-                 : mov < 0 ? `Bajó ${Math.abs(mov)} ${Math.abs(mov) === 1 ? 'puesto' : 'puestos'}`
-                 : 'Mantuvo su puesto';
+/* ── Pintar ── */
+const args = (m, salvo) => Object.entries(m.votos || {}).filter(([k]) => k !== salvo).map(([k, x]) =>
+  `<div class="dicho"><b>${esc(miembro(k))} (${x.pos === m.de ? 'se queda' : 'al ' + x.pos}):</b> “${esc(x.arg)}”</div>`).join('');
 
-    row.innerHTML = `
-      <div class="mov ${movCls}" title="${titulo}"><span class="flecha">${flecha}</span>${cuantos}</div>
+function veredicto(m) {
+  const v = Object.values(m.votos || {}), n = v.length;
+  if (m.estado === 'sin-quorum') return `Sin quórum: ${n} de ${MIN_VOTOS} votos mínimos`;
+  if (m.estado === 'rechazada') return 'Moción rechazada';
+  if (m.estado === 'desempate') return 'Empate: decidió el presidente';
+  const sube = v.filter(x => x.pos < m.de).length, baja = v.filter(x => x.pos > m.de).length;
+  return `Aprobada por ${Math.max(sube, baja)} de ${n}`;
+}
+
+function panel() {
+  if (!clave || !S.yo) return '';
+  let h = `<div class="saludo">Hola, ${esc(S.yo.nombre.split(' ')[0])}. Esta parte solo la ve la Comisión.</div>`;
+  if (!abierta()) {
+    h += `<div class="ventana"><h2>Ventana cerrada</h2><p>El ranking está congelado. Al abrirla, la Comisión tiene 72 horas para proponer y votar.</p><button class="accion llena" data-a="confirmarAbrir">Abrir ventana de votaciones</button></div>`;
+    if (S.mociones.length) h += `<div class="titulo-casos">Acta de la Edición N° ${S.edicion}</div><div class="casos">` + S.mociones.map(m =>
+      `<div class="caso"><h3>${esc((persona(m.id) || {}).nombre)}<em>${m.de === m.final ? 'sigue ' + m.final : m.de + ' → ' + m.final}</em></h3><div class="dicho"><b>${veredicto(m)}</b></div>${args(m)}</div>`).join('') + '</div>';
+    return h;
+  }
+  const f = !mociones();
+  h += `<div class="ventana ${f ? 'final' : ''}"><h2>${f ? 'Últimas horas: solo votos' : 'Ventana de votaciones abierta'}</h2><div class="reloj" id="reloj">${reloj()}</div><p>${f ? 'Ya no entran mociones nuevas.' : 'Toca “Proponer” en un puesto y elige quién lo merece.'}</p>${S.yo.master ? '<button class="accion" data-a="confirmarCerrar">Cerrar antes de tiempo</button>' : ''}</div>`;
+  const activos = S.miembros.filter(m => m.activo);
+  if (S.mociones.length) h += `<div class="titulo-casos">Mociones en juicio</div><div class="casos">` + S.mociones.map(m => {
+    const mio = m.votaron.includes(S.yo.clave), faltan = activos.filter(x => !m.votaron.includes(x.clave));
+    return `<div class="caso ${mio ? '' : 'falta'}"><h3>${esc(persona(m.id).nombre)}<em>${m.de} → ${m.a}</em></h3><div class="dicho"><b>${esc(miembro(m.autor))}:</b> “${esc(m.arg)}”</div>${lejos(m.a, m.de) ? `<div class="salto">⚠ Salto de ${Math.abs(m.a - m.de)} puestos</div>` : ''}${faltan.length ? '' : args(m, m.autor)}<div class="pie"><span>${m.votaron.length} de ${activos.length} votaron${faltan.length ? '<br>Falta ' + faltan.map(x => esc(x.nombre.split(' ')[0])).join(', ') : ''}</span><button class="accion ${mio ? '' : 'llena'}" data-a="votar" data-id="${m.id}">${mio ? 'Cambiar mi voto' : 'Votar'}</button></div></div>`;
+  }).join('') + '</div>';
+  return h;
+}
+
+let animado = false;
+function pintar() {
+  $('eyebrow-edicion').textContent = 'Edición N° ' + S.edicion;
+  const d = new Date(S.fecha);
+  $('fecha-ribbon').textContent = MESES[d.getMonth()] + ' ' + d.getFullYear();
+  $('fecha-ribbon').style.display = '';
+  $('panel').innerHTML = panel();
+  const propone = clave && S.yo && mociones(), master = clave && S.yo && S.yo.master;
+  $('list').innerHTML = S.ranking.map((p, i) => {
+    const r = p.puesto, m = (p.anterior ?? r) - r;
+    return ([6, 11, 16].includes(r) ? '<div class="block-gap"></div>' : '') +
+      `<div class="row ${r <= 5 ? 'dead' : r >= 16 ? 'free' : ''}" style="${animado ? 'animation:none;opacity:1' : `animation-delay:${i * .045}s`}">
+      <div class="mov ${m > 0 ? 'sube' : m < 0 ? 'baja' : 'igual'}" title="${m > 0 ? 'Subió ' + m : m < 0 ? 'Bajó ' + -m : 'Mantuvo su puesto'}"><span class="flecha">${m > 0 ? '▲' : m < 0 ? '▼' : '▬'}</span>${m ? `<span class="cuantos">${Math.abs(m)}</span>` : ''}</div>
       <div class="rank">${r}</div>
-      <div>
-        <div class="name">${esc(p.nombre)}</div>
-        ${p.comentario ? `<span class="comentario">${esc(p.comentario)}</span>` : ''}
-      </div>
-      <div class="score"><span class="num">${p.puntos.toLocaleString('es-CL')}</span><span class="unit">pts legalidad</span></div>
-    `;
-    if (sesion) row.addEventListener('click', () => abrirEditor(p.id));
-    list.appendChild(row);
-  });
-
-  // La leyenda solo tiene sentido si hay algún movimiento que explicar
-  const hayMovimiento = data.some((p, i) => movimiento(p, i + 1) !== 0);
-  $('mov-legenda').style.display = hayMovimiento ? '' : 'none';
+      <div><div class="name">${esc(p.nombre)}</div>${p.comentario ? `<span class="comentario">${esc(p.comentario)}</span>` : ''}${master ? `<button class="editar" data-a="frase" data-id="${p.id}" aria-label="Editar la frase de ${esc(p.nombre)}">editar frase</button>` : ''}</div>
+      ${propone ? `<button class="accion" data-a="proponer" data-id="${r}" aria-label="Proponer a alguien para el puesto ${r}">Proponer</button>` : '<span></span>'}</div>`;
+  }).join('');
+  animado = true;
+  $('mov-legenda').style.display = S.ranking.some(p => p.anterior && p.anterior !== p.puesto) ? '' : 'none';
 }
 
-function toast(msg) {
-  const t = $('toast');
-  t.textContent = msg;
-  t.classList.add('on');
-  setTimeout(() => t.classList.remove('on'), 2600);
+/* ── Modales ── */
+function modal(h) { $('caja').innerHTML = h; $('modal').classList.add('on'); document.body.classList.add('fijo'); $('caja').scrollTop = 0; }
+function cerrarModal() { if (ocupado) return; $('modal').classList.remove('on'); document.body.classList.remove('fijo'); form = null; }
+const botones = t => `<div class="fijos"><div class="modal-err" id="err" role="alert"></div><div class="modal-acciones"><button class="btn-fantasma" data-a="x">Cancelar</button><button class="btn-oro" id="ok" data-a="enviar">${t}</button></div></div>`;
+const argumento = t => `<label class="campo-lbl" for="arg"><span>Tu argumento</span></label><textarea class="campo area" id="arg" rows="2" maxlength="240" placeholder="Sin argumento no hay voto"></textarea>${botones(t)}`;
+const fallo = t => { $('err').textContent = t; $('err').classList.add('on'); };
+function centrar() { const l = $('lista'), a = $('aqui'); l.scrollTop = a.offsetTop - l.clientHeight / 2 + a.offsetHeight / 2; }
+
+function proponer(p) {
+  form = { tipo: 'mocion', texto: 'Presentar moción', puesto: p, id: null };
+  modal(`<h3 class="modal-t">¿Quién merece el puesto ${p}?</h3><p class="modal-p">Lo normal es moverse 1 o 2 puestos. Más que eso hay que justificarlo bien.</p><div class="lista" id="lista">${S.ranking.map(x => x.puesto === p
+    ? `<div class="aqui" id="aqui">Puesto ${p} · hoy: ${esc(x.nombre)}</div>`
+    : `<button data-a="elegir" data-id="${x.id}" aria-pressed="false" class="${lejos(x.puesto, p) ? 'lejos' : ''}"><span>${x.puesto}.</span>${esc(x.nombre)}${lejos(x.puesto, p) ? '' : '<i>Bien</i>'}</button>`).join('')}</div>${argumento(form.texto)}`);
+  centrar();
+}
+function votar(id) {
+  const m = caso(id); if (!m) return;
+  const mio = m.votos && m.votos[S.yo.clave];
+  form = { tipo: 'voto', texto: 'Votar', id, puesto: mio ? mio.pos : null };
+  modal(`<h3 class="modal-t">${esc(persona(id).nombre)}</h3><p class="dicho"><b>${esc(miembro(m.autor))}:</b> “${esc(m.arg)}”</p><div class="lista" id="lista">${S.ranking.map(x => {
+    const r = x.puesto, q = r === m.a;
+    return `<button data-a="puesto" data-id="${r}" ${r === m.de ? 'id="aqui"' : ''} class="${lejos(r, m.de) && !q ? 'lejos' : ''}" aria-pressed="${form.puesto === r}"><span>${r}.</span>${r === m.de ? 'Se queda donde está' : r < m.de ? '▲ Sube' : '▼ Baja'}${q ? '<i>La moción</i>' : r !== m.de && !lejos(r, m.de) ? '<i>Bien</i>' : ''}</button>`;
+  }).join('')}</div>${argumento(form.texto)}`);
+  if (mio) $('arg').value = mio.arg;
+  centrar();
+}
+function frase(id) {
+  const p = persona(id); form = { tipo: 'frase', id, texto: 'Guardar' };
+  modal(`<h3 class="modal-t">${esc(p.nombre)}</h3><p class="modal-p">Esta frase la ve todo el grupo.</p><textarea class="campo area" id="arg" rows="3" maxlength="160" aria-label="Frase"></textarea>${botones('Guardar')}`);
+  $('arg').value = p.comentario || '';
+}
+function marcar(b) {
+  b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  form.seguro = false; $('err').classList.remove('on'); $('ok').textContent = form.texto;
 }
 
-/* ────────────────────────────── Sesión ─────────────────────────────────── */
-
-function pintarAcceso() {
-  const dentro = !!sesion;
-  $('btn-acceso').textContent = dentro ? 'Cerrar sesión' : 'Comisión';
-  $('acceso-hint').classList.toggle('on', dentro);
-  $('badge-comision').classList.toggle('on', dentro);
-  $('btn-nueva-edicion').style.display = dentro ? '' : 'none';
-}
-
-/* ─────────────────────── Abrir una edición nueva ───────────────────────── */
-
-function abrirModalEdicion() {
-  $('edicion-err').classList.remove('on');
-  $('edicion-p').textContent = edicion
-    ? `Los puestos de la Edición N° ${edicion} quedan como referencia y las flechas vuelven a cero. `
-      + `Los cambios que guardes después se contarán como movimientos de la Edición N° ${edicion + 1}.`
-    : 'Los puestos actuales quedan como referencia y las flechas vuelven a cero.';
-  $('edicion-confirmar').textContent = edicion ? `Abrir Edición N° ${edicion + 1}` : 'Abrir edición';
-  $('modal-edicion').classList.add('on');
-}
-function cerrarModalEdicion() { $('modal-edicion').classList.remove('on'); }
-
-async function confirmarNuevaEdicion() {
-  const btn = $('edicion-confirmar');
-  const err = $('edicion-err');
-  const texto = btn.textContent;
-  btn.disabled = true; btn.textContent = 'Abriendo…';
-  const { data: nueva, error } = await sb.rpc('legalidad_nueva_edicion');
-  btn.disabled = false; btn.textContent = texto;
-
-  if (error || nueva == null) {
-    err.textContent = 'No se pudo abrir la edición. ¿Sigue abierta la sesión?';
-    err.classList.add('on');
-    return;
+async function enviar() {
+  if (ocupado || !form) return;
+  const f = form, arg = $('arg') ? $('arg').value.trim() : '';
+  let fn, datos = { p_token: clave }, aviso;
+  if (f.tipo === 'abrir') { fn = 'legalidad_abrir'; aviso = 'Ventana abierta: quedan 72 horas'; }
+  else if (f.tipo === 'cerrar') { fn = 'legalidad_cerrar'; aviso = 'Ventana cerrada'; }
+  else if (f.tipo === 'frase') { fn = 'legalidad_comentar'; datos.p_persona = f.id; datos.p_texto = arg; aviso = 'Frase guardada'; }
+  else {
+    if (!f.id) return fallo('Elige a alguien de la lista.');
+    if (!f.puesto) return fallo('Elige un puesto.');
+    if (!arg) return fallo('Falta tu argumento.');
+    const m = caso(f.id), d = Math.abs(persona(f.id).puesto - f.puesto);
+    if (d > NORMAL && !f.seguro && !(f.tipo === 'voto' && m && f.puesto === m.a)) {
+      f.seguro = true; $('ok').textContent = 'Sí, estoy seguro';
+      return fallo(`¿Estás seguro? Son ${d} puestos de una vez, y lo normal es 1 o 2.`);
+    }
+    fn = 'legalidad_votar'; Object.assign(datos, { p_persona: f.id, p_puesto: f.puesto, p_arg: arg });
+    aviso = f.tipo === 'voto' ? 'Voto registrado' : m ? 'Ya había una moción: quedó como tu voto' : 'Moción presentada';
   }
-  cerrarModalEdicion();
-  await cargar();
-  toast('Edición N° ' + nueva + ' abierta');
+  ocupado = true; $('ok').disabled = true;
+  try { const d = await rpc(fn, datos); ocupado = false; cerrarModal(); recibir(d); toast(aviso); }
+  catch (e) { ocupado = false; $('ok').disabled = false; fallo(e.message); }
 }
 
-function abrirLogin() {
-  $('login-err').classList.remove('on');
-  $('login-pw').value = '';
-  $('modal-login').classList.add('on');
-  $('login-email').focus();
-}
-function cerrarLogin() { $('modal-login').classList.remove('on'); }
+const A = {
+  cargar, enviar, x: cerrarModal,
+  proponer: b => proponer(+b.dataset.id), votar: b => votar(b.dataset.id), frase: b => frase(b.dataset.id),
+  elegir: b => { form.id = b.dataset.id; marcar(b); }, puesto: b => { form.puesto = +b.dataset.id; marcar(b); },
+  confirmarAbrir() { form = { tipo: 'abrir' }; modal(`<h3 class="modal-t">Abrir la ventana</h3><p class="modal-p">Empiezan a correr 72 horas: las primeras 48 para proponer y votar, las últimas 24 solo para votar.</p>${botones('Abrir')}`); },
+  confirmarCerrar() { form = { tipo: 'cerrar' }; modal(`<h3 class="modal-t">Cerrar ahora</h3><p class="modal-p">Se aplican los votos que haya y se publica el resultado. No se puede deshacer.</p>${botones('Cerrar y publicar')}`); }
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) A[b.dataset.a](b); else if (e.target.id === 'modal') cerrarModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarModal(); });
+window.addEventListener('hashchange', () => { if (tomarLink()) cargar(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !ocupado && !form) cargar(); });
 
-async function entrar() {
-  const email = $('login-email').value.trim();
-  const pw = $('login-pw').value;
-  const err = $('login-err');
-  if (!email || !pw) { err.textContent = 'Faltan el correo o la contraseña.'; err.classList.add('on'); return; }
+let fase = null;
+setInterval(async () => {
+  if (!S || !abierta() || document.hidden) return;
+  if ($('reloj')) $('reloj').textContent = reloj();
+  const f = mociones();
+  if (fase !== null && f !== fase && !form) pintar();
+  fase = f;
+  if (ahora() >= new Date(S.ventana.cierra_en) && !cerrando && !ocupado) { cerrando = true; cerrarModal(); await cargar(); setTimeout(() => cerrando = false, 5000); }
+}, 1000);
+setInterval(() => { if (S && abierta() && !document.hidden && !form && !ocupado) cargar(); }, 20000);
 
-  const btn = $('login-entrar');
-  btn.disabled = true; btn.textContent = 'Entrando…';
-  const { error } = await sb.auth.signInWithPassword({ email, password: pw });
-  btn.disabled = false; btn.textContent = 'Entrar';
-
-  if (error) {
-    err.textContent = 'No se pudo entrar. Revisa el correo y la contraseña.';
-    err.classList.add('on');
-    return;
-  }
-  cerrarLogin();
-  toast('Sesión de la Comisión abierta');
-}
-
-async function salir() {
-  await sb.auth.signOut();
-  toast('Sesión cerrada');
-}
-
-/* ────────────────────────────── Veredicto ──────────────────────────────── */
-
-function abrirEditor(id) {
-  const p = data.find(x => x.id === id);
-  if (!p) return;
-  editandoId = id;
-  $('edit-nombre').textContent = p.nombre;
-  $('edit-puntos').value = p.puntos;
-  $('edit-comentario').value = p.comentario || '';
-  $('edit-err').classList.remove('on');
-  contarPalabras();
-  $('modal-edit').classList.add('on');
-  $('edit-puntos').focus();
-}
-function cerrarEditor() { $('modal-edit').classList.remove('on'); editandoId = null; }
-
-function contarPalabras() {
-  const n = palabras($('edit-comentario').value);
-  const c = $('edit-contador');
-  c.textContent = n + '/' + MAX_PALABRAS + ' palabras';
-  const pasado = n > MAX_PALABRAS;
-  c.classList.toggle('pasado', pasado);
-  $('edit-guardar').disabled = pasado;
-}
-
-async function guardar() {
-  if (!editandoId) return;
-  const err = $('edit-err');
-  const puntos = parseInt($('edit-puntos').value, 10);
-  const comentario = $('edit-comentario').value.trim();
-
-  if (!Number.isFinite(puntos) || puntos < 0) {
-    err.textContent = 'Los puntos tienen que ser un número igual o mayor que cero.';
-    err.classList.add('on'); return;
-  }
-  if (palabras(comentario) > MAX_PALABRAS) {
-    err.textContent = 'El comentario no puede pasar de ' + MAX_PALABRAS + ' palabras.';
-    err.classList.add('on'); return;
-  }
-
-  const btn = $('edit-guardar');
-  btn.disabled = true; btn.textContent = 'Guardando…';
-  // El .select() es clave: si RLS bloquea la escritura (por ejemplo si venció la
-  // sesión), Supabase NO devuelve error, devuelve cero filas. Sin esto la página
-  // diría "guardado" sin haber guardado nada.
-  const { data: filas, error } = await sb.from('legalidad_ranking')
-    .update({ puntos, comentario: comentario || null, actualizado_en: new Date().toISOString() })
-    .eq('id', editandoId)
-    .select('id');
-  btn.disabled = false; btn.textContent = 'Guardar';
-
-  if (error || !filas || !filas.length) {
-    err.textContent = 'No se guardó: la sesión no es válida. Cierra sesión y vuelve a entrar.';
-    err.classList.add('on'); return;
-  }
-  cerrarEditor();
-  await cargar();
-  toast('Veredicto registrado');
-}
-
-/* ─────────────────────────────── Arranque ──────────────────────────────── */
-
-$('btn-acceso').addEventListener('click', () => sesion ? salir() : abrirLogin());
-$('login-cancelar').addEventListener('click', cerrarLogin);
-$('login-entrar').addEventListener('click', entrar);
-$('login-pw').addEventListener('keydown', e => { if (e.key === 'Enter') entrar(); });
-$('edit-cancelar').addEventListener('click', cerrarEditor);
-$('edit-guardar').addEventListener('click', guardar);
-$('edit-comentario').addEventListener('input', contarPalabras);
-$('btn-nueva-edicion').addEventListener('click', abrirModalEdicion);
-$('edicion-cancelar').addEventListener('click', cerrarModalEdicion);
-$('edicion-confirmar').addEventListener('click', confirmarNuevaEdicion);
-document.addEventListener('keydown', e => {
-  if (e.key !== 'Escape') return;
-  cerrarLogin(); cerrarEditor(); cerrarModalEdicion();
-});
-// Clic en el fondo oscuro cierra el modal
-['modal-login','modal-edit','modal-edicion'].forEach(id => {
-  $(id).addEventListener('click', e => { if (e.target.id === id) e.target.classList.remove('on'); });
-});
-
-sb.auth.onAuthStateChange((_evento, s) => {
-  sesion = s;
-  pintarAcceso();
-  render();
-});
-
-(async () => {
-  $('list').innerHTML = '<div class="cargando">Consultando el Libro de Actas…</div>';
-  const { data: { session } } = await sb.auth.getSession();
-  sesion = session;
-  pintarAcceso();
-  await cargar();
-})();
+if (!tomarLink()) clave = leer();
+cargar();
 </script>
 
 </body>
