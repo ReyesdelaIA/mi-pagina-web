@@ -780,7 +780,7 @@ function panel() {
   if (!clave || !S.yo) return '';
   let h = `<div class="saludo">Hola, ${esc(S.yo.nombre.split(' ')[0])}. Esta parte solo la ve la Comisión.</div>`;
   if (!abierta()) {
-    h += `<div class="ventana"><h2>Ventana cerrada</h2><p>El ranking está congelado. Al abrirla, la Comisión tiene 72 horas para proponer y votar.</p><button class="accion llena" data-a="confirmarAbrir">Abrir ventana de votaciones</button></div>`;
+    h += `<div class="ventana"><h2>Ventana cerrada</h2><p>El ranking está congelado. ${S.yo.master ? 'Al abrirla, la Comisión tiene 48 horas para proponer y votar.' : 'Cuando Felipe la abra, tendrán 48 horas para proponer y votar.'}</p>${S.yo.master ? '<button class="accion llena" data-a="confirmarAbrir">Abrir ventana de votaciones</button>' : ''}</div>`;
     if (S.mociones.length) h += `<div class="titulo-casos">Acta de la Edición N° ${S.edicion}</div><div class="casos">` + S.mociones.map(m =>
       `<div class="caso"><h3>${esc((persona(m.id) || {}).nombre)}<em>${m.de === m.final ? 'sigue ' + m.final : m.de + ' → ' + m.final}</em></h3><div class="dicho"><b>${veredicto(m)}</b></div>${args(m)}</div>`).join('') + '</div>';
     return h;
@@ -856,7 +856,7 @@ async function enviar() {
   if (ocupado || !form) return;
   const f = form, arg = $('arg') ? $('arg').value.trim() : '';
   let fn, datos = { p_token: clave }, aviso;
-  if (f.tipo === 'abrir') { fn = 'legalidad_abrir'; aviso = 'Ventana abierta: quedan 72 horas'; }
+  if (f.tipo === 'abrir') { fn = 'legalidad_abrir'; aviso = 'Ventana abierta: quedan 48 horas'; }
   else if (f.tipo === 'cerrar') { fn = 'legalidad_cerrar'; aviso = 'Ventana cerrada'; }
   else if (f.tipo === 'frase') { fn = 'legalidad_comentar'; datos.p_persona = f.id; datos.p_texto = arg; aviso = 'Frase guardada'; }
   else {
@@ -880,7 +880,7 @@ const A = {
   cargar, enviar, x: cerrarModal,
   proponer: b => proponer(+b.dataset.id), votar: b => votar(b.dataset.id), frase: b => frase(b.dataset.id),
   elegir: b => { form.id = b.dataset.id; marcar(b); }, puesto: b => { form.puesto = +b.dataset.id; marcar(b); },
-  confirmarAbrir() { form = { tipo: 'abrir' }; modal(`<h3 class="modal-t">Abrir la ventana</h3><p class="modal-p">Empiezan a correr 72 horas: las primeras 48 para proponer y votar, las últimas 24 solo para votar.</p>${botones('Abrir')}`); },
+  confirmarAbrir() { form = { tipo: 'abrir' }; modal(`<h3 class="modal-t">Abrir la ventana</h3><p class="modal-p">Empiezan a correr 48 horas: las primeras 24 para proponer y votar, las últimas 24 solo para votar.</p>${botones('Abrir')}`); },
   confirmarCerrar() { form = { tipo: 'cerrar' }; modal(`<h3 class="modal-t">Cerrar ahora</h3><p class="modal-p">Se aplican los votos que haya y se publica el resultado. No se puede deshacer.</p>${botones('Cerrar y publicar')}`); }
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) A[b.dataset.a](b); else if (e.target.id === 'modal') cerrarModal(); });
